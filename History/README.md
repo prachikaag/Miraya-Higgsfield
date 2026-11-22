@@ -14,6 +14,9 @@ History/
     Archived Posts/<YYYY-MM>/
 ```
 
+- **Performance data only.** This old content is low quality: its numbers are used to set baselines to beat;
+  its look is never copied. Shots the user likes can be approved one by one in `../Performance/liked-shots.md`.
+- `References/` always takes precedence over anything from History, including the performance rules.
 - The analysis of what performed is in `../Performance/insights.md` (read by the content skill).
 - Product photos and "Instagram ideas" references from the export were moved by the user into `References/`
   (Outfits, Pose reference for still shots, VideoReference). `index.csv` points to their new location, and the

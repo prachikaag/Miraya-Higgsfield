@@ -2,7 +2,26 @@
 
 Read by the `miraya-content-studio` skill at Gate 0 (planning), Gate 3 (shot list) and Gate 5 (captions).
 Each rule below is backed by the numbers in `posts.csv`, `reels.csv` and `account.md`.
-Assets referenced here live in `History/` (see `History/index.csv`).
+
+> **History is PERFORMANCE DATA ONLY.** The old content (`History/`) is low quality. Its numbers tell us what
+> to fix; its look must never be copied. Take **no design elements** from History: no backgrounds, sets,
+> colours, poses, compositions, props, graphics, grading, music or caption styling. The visual style comes
+> only from `.claude/skills/miraya-content-studio/references/brand.md`, `References/` and the user.
+> The single exception: shots the user has explicitly approved in `Performance/liked-shots.md`, and only for
+> what the user said they liked about them.
+
+**Priority when sources disagree (highest first):**
+1. The user's instruction in the conversation.
+2. `References/` (model, outfit + styling, location, pose references, video references, `colorPallete.md`,
+   fonts, logo). **Anything in References always takes precedence over History.**
+3. The skill's brand and production rules (`brand.md`, logo spec, ratios, locks).
+4. `Performance/insights.md` rules (derived from History's numbers): guidance, never above a reference.
+   If a performance rule conflicts with a reference (e.g. a pose reference opens on a detail crop, the rule says
+   open on a face), follow the reference and note the conflict in the shot list.
+5. `Performance/liked-shots.md`: only for the aspect the user liked, and only where References say nothing.
+6. `History/`: numbers only, never design.
+
+**Goal of every new post: beat the baselines below.**
 
 **Data source:** Instagram account export generated 19 Jul 2026.
 - Post-level metrics: 43 feed posts, 6 May - 28 Aug 2025.
@@ -25,6 +44,17 @@ Assets referenced here live in `History/` (see `History/index.csv`).
 | External link taps | 0 | -100% |
 Typical feed post: ~200 accounts reached (roughly the follower base), 5-7 likes, 0 saves.
 Across all 43 posts: **4 saves, 4 shares, 11 comments in total.**
+
+## Baselines to beat (old median feed post)
+| Metric | Old median / total | Target for new posts |
+|---|---|---|
+| Accounts reached per post | ~208 (= the follower base) | consistently above 300; reels reaching non-followers |
+| Likes per post | 5-7 | 15+ |
+| Engagement rate (likes + comments + saves + shares / reach) | 3.1% clean photo, 2.2% template | 5%+ |
+| Saves | 4 across 43 posts | at least 1 save-worthy slide per carousel, saves on most posts |
+| Profile visits per post | 1-3 | 10+ |
+| Non-follower reach (account) | collapsed, -98.4% | rebuilt through reels + collabs |
+When the user shares the numbers of new posts, compare them with this table and record the result.
 
 ## Audience
 - **90.3% women.** Age: 25-34 **45.4%**, 35-44 **28.8%**, 45-54 13.7%, 18-24 6.7%.
@@ -55,11 +85,11 @@ This matches the store's target customer (woman 25-45, Siliguri / North Bengal).
 | Seated, relaxed | 2 | 8 | 4.0% | 4.5 |
 | Full-length standing | 10 | 6 | 2.8% | 2 |
 | Embroidery detail with no face | 3 | 5 | 2.5% | 1 |
-- Best profile-visit driver: close-up of a face + vivid multicolour embroidered yoke (31 visits from 478 reach).
-- Best likes: clean full-length catalogue shot, red suit, chequered floor, glass backdrop (86 likes).
-- Highest reach: yellow drape skirt + embroidered cape, full-length outdoors, greenery behind (904 reached).
-- The Raksha Bandhan two-model shot (yellow + coral suits, talking to each other) had the best engagement of
-  the festive posts (6.6%).
+- Best profile-visit driver: a face close-up (31 visits from 478 reach, rank 3 in `posts.csv`).
+- Best likes: a clean full-length shot (86 likes, rank 2).
+- Highest reach: a clean full-length shot (904 reached, rank 1).
+- The festive post with the best engagement was a two-model shot (6.6%, rank 7).
+(Format and shot type only. How these old shots looked is not a reference; see the note at the top.)
 
 ### 3. Splitting one look into many single posts dilutes reach
 39 of 43 posts were the same look posted as 2-6 separate single-image posts within the same minutes,
@@ -96,8 +126,8 @@ followers. Reels (and collabs) are where new Siliguri customers come from.
    adjusting a dupatta, laughing, sharing a secret). Highest engagement format in the data.
 4. **One look = one carousel** (5-7 slides), never several single posts.
 5. Embroidery details without a face go in the middle of the carousel, not first.
-6. Backgrounds that worked: real outdoor greenery and terrace light, glass / reflective modern backdrops,
-   chequered marble floors, warm hotel interiors. Bright, true colour; outfit is the brightest thing in frame.
+6. Set, light, colour, poses and composition come from `brand.md`, the shoot's References and the Reference
+   Study, never from History (see the note at the top). Aim well above the old production quality.
 7. Add one **save-worthy slide** per carousel: a close-up that shows the craft (embroidery, fabric) or a styling
    detail (dupatta drape, jewellery pairing). Text explaining it goes in the caption, not on the image.
 
@@ -106,8 +136,7 @@ followers. Reels (and collabs) are where new Siliguri customers come from.
 2. Prefer **people interacting** (two models, a friend reacting, getting ready together) over a solo pose sequence.
 3. Plan for a **collab**: write the reel so it can be co-authored with a creator or event (note it in the shot
    list so the user can invite them).
-4. Music feel that was used: Desi / Indian pop, classic vocal pop (no per-reel metrics; treat as a default, not
-   proven).
+4. Music, pacing and look come from the video reference and `reel-direction.md`, not from old reels.
 
 ### Captions (`caption.md`)
 1. First line: a **specific reason to care** (event, date, place, new drop, occasion), not a generic slogan.

@@ -80,8 +80,12 @@ Logo rules in full: `.claude/skills/miraya-content-studio/references/logo-spec.m
 Colours always come from `References/colorPallete.md`.
 
 ### Performance data
-Claude plans every shoot and caption with `Performance/insights.md`, built from Miraya's real Instagram
-results (clean photos beat graphic templates, faces and two-model shots win, one look = one carousel, reels and
+The old posts in `History/` are low quality, so they are used **only for their numbers**: Claude never copies
+their look. The goal of every new post is to beat the old baselines (about 208 reach, 5-7 likes, almost no
+saves per post). If you like a specific old shot, tell Claude and it is added to `Performance/liked-shots.md`;
+only those can be used as design references. **Anything in `References/` always takes precedence over History**
+(and over the performance rules and liked shots): if they disagree, Claude follows the reference and tells you. Claude plans every shoot and caption with
+`Performance/insights.md`, built from Miraya's real Instagram results (clean photos beat graphic templates, faces and two-model shots win, one look = one carousel, reels and
 collabs bring new followers). After posting, share the numbers (or a new Instagram export) so the file stays current.
 
 ### Step 6 - Score it
@@ -106,12 +110,13 @@ Logo/
   Studio-Project_optimized_500.png  master logo
   miraya-logo-no-tagline.png        generated automatically (tagline removed) - used on every asset
 
-History/                            PAST CONTENT (from the old Instagram export)
+History/                            PAST CONTENT - performance data only, never a design reference
   index.csv                         every asset with date, caption, music, collaborators, metrics
   Instagram/Posts|Reels|Stories|Archived Posts/<YYYY-MM>/
 Performance/                        WHAT WORKED (read by Claude while planning and writing captions)
   insights.md                       findings + rules for images, reels, captions
   posts.csv, reels.csv, account.md  the data behind them; contact-sheets/ = all posts ranked
+  liked-shots.md                    old shots you approve as design references (empty until you add some)
 
 Generations/                        OUTPUTS
   _learnings.md                     rules learned from your scores

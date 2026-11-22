@@ -23,6 +23,19 @@ and gets better every shoot by reading the user's scores.
   rings, tikka, nose ring, anklets), shoes, hairstyle + hair accessories, bindi, makeup, nails / mehendi never
   change between images and reels.
 - AI models never render text. All text, logo and fonts are added afterwards.
+- **History is performance data only.** Take no design elements (sets, colours, poses, composition, graphics,
+  grading, music, caption style) from `History/`; the old content is low quality and the goal is to beat its
+  numbers (baselines in `Performance/insights.md`). Exception: shots the user lists in `Performance/liked-shots.md`.
+- **Priority when sources disagree (highest first):**
+  1. The user's instruction in the conversation.
+  2. `References/` (model, outfit + styling, location, pose references, video references, `colorPallete.md`,
+     fonts, logo). **Anything in References always takes precedence over History.**
+  3. The skill's brand and production rules (`brand.md`, logo spec, ratios, locks).
+  4. `Performance/insights.md` rules (derived from History's numbers): guidance, never above a reference.
+     If a performance rule conflicts with a reference (e.g. a pose reference opens on a detail crop, the rule says
+     open on a face), follow the reference and note the conflict in the shot list.
+  5. `Performance/liked-shots.md`: only for the aspect the user liked, and only where References say nothing.
+  6. `History/`: numbers only, never design.
 - **Models come only from `.claude/skills/miraya-higgsfield-models/registry.md`.** Never pick one yourself.
 - **The logo goes ONLY on files in `Generations/Instagram Ready Shots`.** Never on character sheets, drafts,
   finals masters or anything else in Sample Generation or References (the script refuses).
@@ -54,7 +67,7 @@ the project root (see "Script" at the bottom).
 | `references/higgsfield-acting-director.md` | ALWAYS for the ACTING TASK block in every reel with a person |
 | `references/captions.md` | Writing `caption.md` |
 | `Performance/insights.md` (project file) | Gate 0, Gate 3, Gate 5: what performed on @miraya_india and the rules that follow (formats, shot types, carousel, reels, captions). Data in `Performance/posts.csv`, `reels.csv`, `account.md` |
-| `History/` (project folder) | Past posts / reels / stories with captions and metrics (`History/index.csv`); look at top performers when planning a look |
+| `History/` (project folder) | **Performance data only.** Old, low-quality posts / reels / stories with metrics (`History/index.csv`). Never a design reference, except shots the user approved in `Performance/liked-shots.md` |
 | `references/feedback-loop.md` | Gate 0 and Gate 6. Scoring rubric and how learnings are applied |
 | `templates/*` | Copy into the shoot folders |
 
@@ -136,8 +149,8 @@ No references -> use the category defaults in `image-shots.md` / `reel-direction
 Build the shot list on `Performance/insights.md`: clean photography only (no frames / collages / text cards),
 carousel opens on a face, a two-model frame when the shoot has two models, one look = one 5-7 slide carousel,
 one save-worthy craft / styling slide, reels hook with a face + motion in 1.5s and are written so a creator or
-event can be added as a collab. When a rule is broken on purpose, say why. Where it helps, point to a
-top-performing past post in `History/` (`Performance/posts.csv` rank) as the model for a shot.
+event can be added as a collab. When a rule is broken on purpose, say why. Never use a History shot as a
+visual model for a shot unless it is listed in `Performance/liked-shots.md` (then only for what the user liked).
 Show the study summary + the shot list (images + reel beats), listing which performance rules it follows,
 and **wait** for confirmation.
 

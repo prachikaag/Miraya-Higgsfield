@@ -33,10 +33,13 @@ framing / angle / move / action / light, transitions, on-screen text style, musi
 Keep the structure and pacing; rebuild every shot with our model, outfit and location.
 
 ## Past content and performance
+**`References/` always takes precedence over `History/` and over every rule derived from it**
+(`Performance/insights.md`, `Performance/liked-shots.md`). If they conflict, follow the reference and say so.
+
 | Folder | Holds | Used for |
 |---|---|---|
-| `History/` | every image / video from the old Instagram export, dated; `History/index.csv` has caption, music, collaborators and metrics per asset | examples of what performed (look at top-ranked posts before planning) |
-| `Performance/` | `insights.md` (rules), `posts.csv` (43 posts ranked, format + shot type tags), `reels.csv`, `account.md` (audience, reach), `contact-sheets/` (all posts ranked, visual) | Gate 0 planning, Gate 3 shot list, captions |
+| `History/` | every image / video from the old Instagram export, dated; `History/index.csv` has caption, music, collaborators and metrics per asset | **performance data only** (never a design reference; old content is low quality). Exception: shots the user approved in `Performance/liked-shots.md` |
+| `Performance/` | `insights.md` (rules), `posts.csv` (43 posts ranked, format + shot type tags), `reels.csv`, `account.md` (audience, reach), `contact-sheets/` (posts ranked, for checking data, not for design), `liked-shots.md` (the only History shots allowed as design references) | Gate 0 planning, Gate 3 shot list, captions, baselines to beat |
 
 ## Outputs: `Generations/`
 
