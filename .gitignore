@@ -1,3 +1,9 @@
 .DS_Store
 **/.DS_Store
 Thumbs.db
+
+# compiled helper (rebuilt automatically)
+.claude/skills/miraya-content-studio/scripts/.bin/
+
+# personal Claude Code settings
+.claude/settings.local.json
