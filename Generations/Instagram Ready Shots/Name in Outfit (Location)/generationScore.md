@@ -1,0 +1,1 @@
+#Tell me what could be done better - give a score between 1-5 of how you like the video and image assests generated on scale of Character consistency, Camera Movement, Outfit and Embroidery/ Design Consistency, Font Color Pallete, Lighting, Character Movement
