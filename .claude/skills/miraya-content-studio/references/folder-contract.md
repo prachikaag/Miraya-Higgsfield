@@ -5,7 +5,7 @@
 | Folder | Holds | Role in generation | Locked? |
 |---|---|---|---|
 | `Models/<Name>/` (e.g. Ria, Seema) | Face + body photos of the model: front, 3/4, profile, full-length ideal | Identity. `@char_<name>` | YES - face, skin tone, hair, build |
-| `Outfits/<outfit name>/` (e.g. brown co-ord set, purple dhoti skirt) | Product photos of the garment: flat, on hanger/mannequin, close-ups of embroidery, optional `details.md/.txt` with fabric + handwork facts | Wardrobe. `@outfit_<slug>` | YES - every piece, colour, motif, placement |
+| `Outfits/<outfit name>/` (e.g. brown co-ord set, purple dhoti skirt) | Product photos of the garment: flat, on hanger/mannequin, close-ups of embroidery, optional `details.md/.txt` with fabric + handwork facts; optional styling photos (jewellery, bangles, shoes, hairstyle) | Wardrobe + styling. `@outfit_<slug>` | YES - every piece, colour, motif, placement; styling locked once the character sheet is confirmed |
 | `Locations/<location>/` (e.g. Garden outside Palace, Studio with White Background) | Photos of the set | Environment. `@loc_<slug>` | Layout + mood; light may be re-directed |
 | `Pose reference for still shots/<Category>/` | Pose / framing references for 4:5 stills | Composition + pose only, never face or outfit | No |
 | `VideoReference/<Category>/` | Reference reels (mp4/mov) or screenshots | Structure, pacing, camera moves, hook | No - rebuild every shot with our model + outfit |

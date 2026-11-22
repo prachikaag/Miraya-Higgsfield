@@ -12,12 +12,27 @@ Colour: <main colour name + hex>, <secondary + hex> (garment colours from the ou
 <sheen: matte / soft sheen / high sheen>, <weight: flowy / structured>, <transparency>.
 Handwork: <technique: zari / gota / mirror / thread / sequin / block print>, <motif>, <exact placement:
 neckline yoke, sleeve hem 5 cm band, centre-front buta grid, hem border>, <density>, <thread colour>.
-Borders: <where, width, colour>. Jewellery / styling: <earrings, bangles, footwear> (only if in refs or asked).
+Borders: <where, width, colour>.
 Every piece, colour, motif and placement stays exactly as in the outfit reference.
+STYLING LOCK - <shoot>: (set at Gate 2 by the confirmed character sheet; identical in every image and reel)
+Jewellery: earrings <type, metal, stones, size, drop length>; necklace <type, length, pendant>; bangles / kada
+<count per wrist, metal, finish, which wrist>; rings <which fingers>; maang tikka / nose ring / anklets / haath
+phool <if any, exact>. Metal tone: <yellow gold / antique gold / silver / oxidised>.
+Shoes: <type: juttis / kolhapuris / block heels>, <colour>, <embellishment>.
+Hair: <style: low bun / side braid / open waves>, <parting>, <hair accessory: gajra, pins, none>.
+Face + hands: <bindi shape + colour>, <makeup: lip colour, kajal, blush>, <nails / mehendi / alta>.
+Count, shape, metal, colour and position of every piece stay exactly as on the character sheet.
 LOCATION ANCHOR - <location>: foreground / midground / background, light source + direction + Kelvin.
 ```
-Critical small details (motif shape, border colour, button count) are stated in words even though the
-image shows them: models drop small details.
+Critical small details (motif shape, border colour, button count, number of bangles, earring shape, metal
+tone) are stated in words even though the image shows them: models drop or swap small details, and jewellery
+is the first thing to drift between generations.
+
+**Where the styling comes from (Gate 1):** styling photos in the outfit folder (the outfit worn with jewellery /
+shoes) or any jewellery / shoe photos the user drops in `References/Outfits/<outfit>/` are used exactly. If
+there are none, propose a styling set in words that suits the outfit and occasion (metal tone matched to the
+zari / embroidery, colours from `References/colorPallete.md`) and get the user's yes before the sheet. After
+Gate 2 the character sheet is the authority for styling; the STYLING LOCK words are rewritten to match it.
 
 ## Character sheet (Gate 2 -> CharacterSheet/)
 One image, **3 panels side by side on a neutral soft grey background**. It is the identity + outfit anchor
@@ -25,29 +40,33 @@ for every later image and reel, so the outfit must be 100% the provided outfit i
 
 **Job sheet-01** - Seedream (reference images, per the registry; now `seedream_v5_pro`), aspect **16:9**, 2k.
 Attach (in order): @Image 1-2 = model photos (face front + full-length), @Image 3+ = outfit photos (front,
-back, side, embroidery / handwork close-ups), max 10 refs in total: if there are more outfit photos, keep the
-front, back and the sharpest embroidery close-ups.
+back, side, embroidery / handwork close-ups), then jewellery / shoe / styling photos if provided. Max 10 refs
+in total: if there are more, keep the outfit front, back, the sharpest embroidery close-up and one styling photo.
 ```
 Fashion character reference sheet: one image divided into three equal vertical panels side by side, separated
 by thin even gaps, on a seamless neutral soft grey studio background (flat mid-light grey, no gradient, no
 props). Soft even high-key light 5600K from the front-left 45 deg with a large fill, gentle contact shadow
 under the feet in panels 1 and 2, true-to-life fabric colour.
 
-PANEL 1 (left) - full-length FRONT view of the woman wearing the outfit, standing straight, arms relaxed
-slightly away from the body so the silhouette and side seams read, feet and shoes fully visible. Framed from
-the neck down to the shoes: the head is outside the top edge of the panel.
-PANEL 2 (centre) - full-length BACK view of the same woman in the same outfit, same stance, shoes fully
-visible. Framed from the neck down to the shoes: the head is outside the top edge of the panel.
-PANEL 3 (right) - close-up FRONT view WITH the head: face, hair, neckline and the upper outfit, framed from
-just above the head to the waist, looking into the lens with a calm, relaxed expression.
+PANEL 1 (left) - full-length FRONT view of the woman wearing the outfit and all her jewellery, standing
+straight, arms relaxed slightly away from the body so the silhouette, side seams, bangles and rings read,
+feet, shoes and anklets fully visible. Framed from the neck down to the shoes: the head is outside the top
+edge of the panel; the necklace below the collarbone is visible.
+PANEL 2 (centre) - full-length BACK view of the same woman in the same outfit and jewellery, same stance,
+shoes fully visible, the ends of the hairstyle visible where they fall below the neck, bangles visible on both
+wrists. Framed from the neck down to the shoes: the head is outside the top edge of the panel.
+PANEL 3 (right) - close-up FRONT view WITH the head: face, hairstyle and hair accessories, earrings,
+maang tikka / nose ring if any, bindi, makeup, necklace, neckline and the upper outfit, one hand raised
+lightly to the collarbone so bangles, rings and nails / mehendi read; framed from just above the head to the
+waist, looking into the lens with a calm, relaxed expression.
 
 @Image 1 / @Image 2 = <Model> - face, hair, skin tone and build; 100% matches the reference.
 @Image 3 ... @Image N = <outfit> - the outfit is exactly this garment: every piece, cut, colour, fabric
 texture and sheen, how the fabric falls and flows, and every embroidery / handwork motif in its exact
 placement, density and thread colour, front AND back; 100% matches the reference.
-<IDENTITY LOCK> <OUTFIT LOCK>
-Shoes: <from the outfit refs; else simple <colour from colorPallete.md> juttis / heels that suit the outfit>.
-The outfit, dupatta drape and shoes are identical in all three panels. Photoreal fashion catalogue
+<IDENTITY LOCK> <OUTFIT LOCK> <STYLING LOCK>
+The outfit, dupatta drape, jewellery (same pieces, count, metal and position), shoes and hairstyle are
+identical in all three panels; every piece of jewellery is in sharp focus. Photoreal fashion catalogue
 photograph, crisp fabric texture, embroidery in sharp focus. Clean panels with no text, labels or logo.
 ```
 Background: the neutral soft grey comes from the "Production neutrals" row of `References/colorPallete.md`.
@@ -61,6 +80,9 @@ Background: the neutral soft grey comes from the "Production neutrals" row of `R
 - [ ] embroidery / handwork: same motifs, same placement, same density, front and back
 - [ ] fabric texture, sheen, weight and the way it falls match
 - [ ] dupatta drape identical across panels; hands correct (5 fingers); no warping
+- [ ] jewellery: earrings, necklace, bangles (count per wrist), rings, tikka / nose ring / anklets as in the STYLING LOCK, same in every panel
+- [ ] shoes, hairstyle + hair accessories, bindi, makeup, nails / mehendi as in the STYLING LOCK
+After confirmation, update the STYLING LOCK words to describe exactly what the sheet shows.
 Fix one detail per attempt (Seedream edit per the registry: `is_inpaint: true`, the sheet first, then the
 outfit close-up, describe only the change; or attach the corrected crop and re-run). Never move on until the user confirms the sheet.
 
@@ -84,10 +106,12 @@ Setting: foreground <...>, midground <subject placement>, background <...>.
 Camera: <shot size>, <FOV deg from table: 84 / 63 / 47 / 29 / 18 / 12>, lens at <height>, <angle>.
 Light: <source> from <direction>, <Kelvin>K, <fill / shadow quality>, <haze %>.
 Colour: <outfit colour> echoed by <prop / flower / wall in a colorPallete.md colour> catching <light>; <grade: warm vintage / clean true colour>.
-@Image 1 = confirmed character sheet: identity (panel 3) + outfit front (panel 1) and back (panel 2), 100% matches. @Image 2 = outfit close-up: embroidery placement.
+@Image 1 = confirmed character sheet: identity, hairstyle, earrings and makeup (panel 3) + outfit, jewellery
+and shoes front (panel 1) and back (panel 2), 100% matches. @Image 2 = outfit close-up: embroidery placement.
 @Image 3 = pose reference: body pose and framing only; its face, outfit, background and light are not inherited.
-<IDENTITY LOCK> <OUTFIT LOCK>
-Embroidery on <placement> fully visible and in sharp focus; hands clear of it.
+<IDENTITY LOCK> <OUTFIT LOCK> <STYLING LOCK>
+Embroidery on <placement> fully visible and in sharp focus; hands clear of it. Jewellery, shoes and hairstyle
+exactly as on @Image 1.
 Clean negative space in the <upper third> for a title; the lower-centre of the frame (83-94% height) is calm
 floor / lawn / plain fabric so the logo sits clear of embroidery and the hem.
 Photoreal fashion editorial photograph, natural skin texture, true-to-life fabric colour, fine film grain.
@@ -120,3 +144,4 @@ Category hints:
 | Extra fingers / hand melts into dupatta | describe each hand's exact job, keep hands away from the dupatta edge |
 | Wrong ratio | regenerate at 4:5 (never crop / outpaint); if Seedream keeps missing 4:5, report via the miraya-higgsfield-models skill |
 | Logo covers embroidery / hem | `relogo --raise N`; next time compose with calm lower-centre (floor, lawn, plain fabric) and the hem above 82% height |
+| Jewellery changes (extra / missing bangles, different earrings, gold turns silver) | state count + shape + metal in the STYLING LOCK, add a close crop of panel 3 / panel 1 as a ref, fix with a Seedream edit on just that area |

@@ -19,6 +19,9 @@ and gets better every shoot by reading the user's scores.
 - Reels / videos: **9:16** (1080x1920 final).
 - Portraits, image shots, carousel slides: **4:5** (1080x1350 final).
 - Face of the model and the outfit (cut, colour, embroidery placement) are LOCKED to the references.
+- **Styling is LOCKED by the confirmed character sheet:** jewellery (earrings, necklace, bangles + count,
+  rings, tikka, nose ring, anklets), shoes, hairstyle + hair accessories, bindi, makeup, nails / mehendi never
+  change between images and reels.
 - AI models never render text. All text, logo and fonts are added afterwards.
 - **Models come only from `.claude/skills/miraya-higgsfield-models/registry.md`.** Never pick one yourself.
 - **The logo goes ONLY on files in `Generations/Instagram Ready Shots`.** Never on character sheets, drafts,
@@ -76,6 +79,8 @@ Ask in ONE message, listing what exists in `References/` (from `scan`):
 - **Model:** use an existing one (`References/Models/<name>`) or generate a new one?
 - **Location:** use an existing one (`References/Locations/<name>`) or generate a new one?
 - **Outfit:** which folder in `References/Outfits/`. Outfits are never generated (see Outfit rule).
+- **Styling:** any jewellery / shoe / hairstyle photos? (drop them in the outfit folder). If none, propose a
+  styling set in words (jewellery pieces + metal tone, shoes, hairstyle, bindi, makeup) for the user to approve.
 Then look at every chosen reference image (Read them) and confirm back what you see in 2-3 lines.
 - **New model** -> generate a model reference set (front portrait, three-quarter, profile, full-length, neutral
   soft grey background, plain fitted neutral clothing; **Soul 2.0** at 3:4 per the registry), show it, and on
@@ -90,21 +95,24 @@ After confirmation: `python3 <skill>/scripts/miraya.py new-shoot "<Model>" "<Out
 (Location2)` are examples, never write into them), then write the **Lock Notes** in `prompts.md`
 (format in `image-shots.md`): identity anchors, a full outfit breakdown (pieces, silhouette, neckline, sleeves,
 hem, colours, fabric texture + sheen + weight + how it flows, every embroidery motif and WHERE it sits),
-location anchors. Every later prompt reuses these exact words.
+location anchors, and a **STYLING LOCK** (jewellery, shoes, hairstyle, bindi, makeup, nails; from styling
+photos if provided, else a proposed set the user approves; format in `image-shots.md`). Every later prompt
+reuses these exact words.
 
 ### Gate 2 - Character sheet -> confirm
 Generate into `Sample Generation/<Shoot>/CharacterSheet/` (exact prompt in `image-shots.md`):
 **one image, neutral soft grey background, 3 panels side by side**
-1. Full-length **front** view of the model in the outfit, **with shoes, head out of frame** (cropped at the neck).
-2. Full-length **back** view in the outfit, **with shoes, head out of frame**.
-3. **Close-up front** view **with the head**, face + outfit (head to waist).
+1. Full-length **front** view of the model in the outfit, **with shoes and jewellery, head out of frame** (cropped at the neck).
+2. Full-length **back** view in the outfit, **with shoes and jewellery, head out of frame**.
+3. **Close-up front** view **with the head**: face, hairstyle, earrings, necklace, bindi, makeup, bangles, outfit (head to waist).
+All jewellery, shoes, hairstyle and other styling details from the STYLING LOCK appear on the sheet.
 Model: **Seedream** (reference images) per the registry, 16:9, 2k. References: model photos + ALL outfit
 photos (front, back, embroidery close-ups), within the model's reference limit (Seedream 5.0 Pro: 10).
 2k because it is the identity and outfit anchor for everything after, so detail must be judgeable.
-Check it yourself against the outfit photos detail by detail (pieces, colour, embroidery placement, fabric
-texture and drape, shoes, face), write the check in `prompts.md`, then show it to the user and **wait**.
+Check it yourself against the outfit photos and STYLING LOCK detail by detail (pieces, colour, embroidery
+placement, fabric texture and drape, jewellery pieces + count + metal, shoes, hairstyle, bindi, makeup, face), write the check in `prompts.md`, then show it to the user and **wait**.
 Fix one detail per attempt (Seedream edit / inpaint per the registry, or attach a corrected crop) until confirmed. Nothing downstream starts from
-an unconfirmed sheet.
+an unconfirmed sheet. After confirmation rewrite the STYLING LOCK to describe exactly what the sheet shows.
 
 ### Gate 3 - Ask for pose + video references, then study them
 Ask: "Do you have pose references for the image shots and/or a reference reel for the video? Drop them into
@@ -136,7 +144,7 @@ Write every job in `prompts.md` (job format in `higgsfield-playbook.md`), using 
 - References on every job: character sheet (@Image 1) + outfit photos + location + pose / video reference.
 Check `balance`, state the draft cost in one line. Run the jobs (or hand them to the user to run, current
 connector is read-only), pull with `miraya.py pull "<Shoot>" image|video <urls>`, review each file against the
-Lock Notes, re-prompt clear failures (one change per attempt), then show the drafts with a numbered list and
+Lock Notes and the character sheet (face, outfit, embroidery, AND jewellery / bangle count / shoes / hairstyle), re-prompt clear failures (one change per attempt), then show the drafts with a numbered list and
 your verdict per file. Ask: "Which ones should go to final?" and **wait**. Record the Higgsfield job ids of
 the picked drafts (reels need the draft job id to finalize).
 Drafts never go to Instagram Ready Shots and never get the logo.
@@ -154,7 +162,8 @@ Only for the drafts the user picked. **FINAL tier** (details in `higgsfield-play
   same references, with the picked draft attached as the first reference ("authoritative for composition,
   pose, framing and light").
 1. Pull finals: `miraya.py pull "<Shoot>" final-image|final-video <urls>` (lands in Sample Generation as `final-*`).
-2. Review finals against the picked drafts and Lock Notes (outfit + embroidery + face must match).
+2. Review finals against the picked drafts, the character sheet and Lock Notes (face, outfit, embroidery,
+   jewellery, shoes, hairstyle must all match).
 3. Optional text overlay (only if asked / concept needs a hero word): fonts from `References/Fonts`, colours
    from `colorPallete.md`, safe zones + logo zone clear.
 4. `miraya.py promote "<Shoot>" <final files in carousel / reel order>` -> exact **1080x1920 (9:16) reels** and

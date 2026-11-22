@@ -33,11 +33,17 @@ Claude also confirms the outfit category (e.g. Coord Set with Dhoti), then creat
 ### Step 2 - Character sheet (confirm before anything else)
 Saved to `Generations/Sample Generation/<Model> in <Outfit> (<Location>)/CharacterSheet/`.
 One image on a **neutral soft grey background** with **3 panels**:
-1. Full-length **front** view of the model in the outfit, **with shoes, without the head**
-2. Full-length **back** view in the outfit, **with shoes, without the head**
-3. **Close-up front** view **with the head**, face and outfit
+1. Full-length **front** view of the model in the outfit, **with shoes and jewellery, without the head**
+2. Full-length **back** view in the outfit, **with shoes and jewellery, without the head**
+3. **Close-up front** view **with the head**: face, hairstyle, earrings, necklace, bangles, bindi, makeup and outfit
 
-Claude checks it against the outfit photos (pieces, colours, embroidery placement, fabric texture and drape)
+The sheet also fixes the **styling**: jewellery (earrings, necklace, bangles and how many, rings, tikka,
+nose ring, anklets), shoes, hairstyle and hair accessories, bindi, makeup, nails / mehendi. Put any jewellery,
+shoe or hairstyle photos in the outfit folder; if there are none, Claude proposes a styling set for you to approve.
+Once the sheet is confirmed, **none of these change in any image or reel.**
+
+Claude checks it against the outfit photos and the agreed styling (pieces, colours, embroidery placement,
+fabric texture and drape, jewellery, shoes, hairstyle)
 and fixes one detail at a time until you confirm it. Everything after this uses the sheet as its anchor.
 
 ### Step 3 - Pose and video references

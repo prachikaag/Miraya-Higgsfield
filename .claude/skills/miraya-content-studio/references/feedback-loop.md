@@ -5,7 +5,7 @@
 |---|---|---|
 | Character consistency | same face in every image and every reel shot | better sheet, add face photo ref, tighter FOV on face, fewer wide shots, 2.5 sheet reuse |
 | Camera movement | motivated, smooth, on-brand (symmetry, slow push, dolly) | simpler moves, km/h speeds, locked-off, fewer cuts, state "no drift mid-segment" |
-| Outfit and embroidery / design consistency | every piece, motif and placement matches the product | close-up refs, words for small details, moderate motion, inpaint fixes, shorter clips |
+| Outfit and embroidery / design consistency | every piece, motif and placement matches the product; jewellery, shoes and hairstyle unchanged from the sheet | close-up refs, words for small details, moderate motion, inpaint fixes, shorter clips |
 | Font colour palette | text, grade and logo on-brand, readable, matches outfit | colours strictly from References/colorPallete.md (sampled from outfit, matched to palette), contrast pairs listed there, safe zones, logo per logo-spec.md (raise if it covers detail) |
 | Lighting | one believable source, flattering skin, true fabric colour | single source + Kelvin, haze %, "fabric keeps true colour" lock |
 | Character movement | alive, natural, outfit-safe | ACTING TASK with real goal, fewer poses, weight + fabric physics, one hero move |

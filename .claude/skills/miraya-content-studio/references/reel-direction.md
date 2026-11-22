@@ -48,8 +48,9 @@ SCENE CONTEXT
 <Model> in <outfit> at <location>, <time of day>. She is alone in frame; <off-camera target> stands lens-left.
 
 ACTIVE REFERENCES
-@Image 1 = character sheet - <Model>'s face, hair, build AND the <outfit> exactly: pieces, colours, embroidery
-placement. Sheet background, pose and lighting are not inherited.
+@Image 1 = character sheet - <Model>'s face, hairstyle, build, the <outfit> exactly (pieces, colours, embroidery
+placement) AND the styling exactly (jewellery, shoes, hair accessories, bindi, makeup). Sheet background, pose
+and lighting are not inherited.
 @Image 2 = outfit close-up - authoritative for the <motif> on the <placement>.
 @Image 3 = location - layout, architecture, plants. Light is re-directed below.
 @Image 4 = start frame (if used) - first frame composition at 0.0s.
@@ -93,6 +94,9 @@ COLOR GRADE (if stylised)
 
 WARDROBE
 <OUTFIT LOCK words, condensed>. Embroidery stays sharp and identical in every shot.
+STYLING: <STYLING LOCK words, condensed: earrings, necklace, bangles count per wrist, rings, shoes, hairstyle,
+bindi, makeup>. Jewellery keeps its shape, count, metal and position in every shot; it moves with real weight
+(earrings sway and settle, bangles slide and clink against each other) and stays on the same wrist / ear.
 
 STYLE
 Photoreal fashion film, natural skin texture, true-to-life fabric colour, fine film grain.
@@ -102,6 +106,7 @@ OUTPUT SETTINGS
 
 POSITIVE LOCKS / HOLD FOR THE FULL TIMELINE
 Same face as @Image 1 in every shot. Outfit identical in every shot: <3 critical details>.
+Same jewellery, shoes and hairstyle as @Image 1 in every shot: <earrings>, <bangles: count per wrist>, <necklace>.
 One woman in frame. Clean frame with no text, captions or watermark. Vertical 9:16 throughout.
 ```
 

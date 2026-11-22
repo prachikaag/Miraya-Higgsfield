@@ -23,12 +23,14 @@
 ## Lock Notes
 IDENTITY LOCK - 
 OUTFIT LOCK - 
+STYLING LOCK - (jewellery, shoes, hairstyle, bindi, makeup, nails; final words match the confirmed sheet)
 LOCATION ANCHOR - 
 
 ## Character sheet check
-- [ ] 3 panels: front headless with shoes / back headless with shoes / close-up front with head
+- [ ] 3 panels: front headless with shoes + jewellery / back headless with shoes + jewellery / close-up front with head
 - [ ] neutral soft grey background
-- [ ] face / pieces / colours / embroidery placement / fabric texture + drape / shoes match
+- [ ] face / pieces / colours / embroidery placement / fabric texture + drape match
+- [ ] jewellery (pieces, bangle count per wrist, metal), shoes, hairstyle + accessories, bindi, makeup, nails match the STYLING LOCK
 
 ## Reference Study (Gate 3)
 | Reference | Physics | Movement | Location | Lighting | Camera angle | Camera movement | Face / gaze | Pacing |
