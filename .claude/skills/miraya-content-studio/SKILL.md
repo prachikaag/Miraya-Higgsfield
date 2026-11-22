@@ -53,6 +53,8 @@ the project root (see "Script" at the bottom).
 | `references/higgsfield-seedance-prompt-writer.md` | ALWAYS before writing a Seedance prompt (full system, follow it) |
 | `references/higgsfield-acting-director.md` | ALWAYS for the ACTING TASK block in every reel with a person |
 | `references/captions.md` | Writing `caption.md` |
+| `Performance/insights.md` (project file) | Gate 0, Gate 3, Gate 5: what performed on @miraya_india and the rules that follow (formats, shot types, carousel, reels, captions). Data in `Performance/posts.csv`, `reels.csv`, `account.md` |
+| `History/` (project folder) | Past posts / reels / stories with captions and metrics (`History/index.csv`); look at top performers when planning a look |
 | `references/feedback-loop.md` | Gate 0 and Gate 6. Scoring rubric and how learnings are applied |
 | `templates/*` | Copy into the shoot folders |
 
@@ -71,6 +73,7 @@ sheen must stay identical in every asset. No outfit image -> stop and ask for it
 
 ### Gate 0 - Learn from past shoots (silent prep, no confirmation needed)
 1. `python3 <skill>/scripts/miraya.py scores` and read `Generations/_learnings.md` (create from template if missing).
+   Read `Performance/insights.md` ("Rules for generation") and note which rules apply to this shoot.
 2. Note the 3-5 learnings that apply; weak axes (avg < 3.5) get an explicit countermeasure in the prompts.
 3. `python3 <skill>/scripts/miraya.py scan`, read `References/colorPallete.md` (only colour source; empty -> ask).
 
@@ -130,7 +133,13 @@ and write a **Reference Study** in `prompts.md` covering, per reference:
 - **Pacing / hook** - first 1.5s, beat drops, total length, shot count.
 Then map it onto our shoot (what we keep, what we rebuild with our model / outfit / location).
 No references -> use the category defaults in `image-shots.md` / `reel-direction.md` and say so.
-Show the study summary + the shot list (images + reel beats) and **wait** for confirmation.
+Build the shot list on `Performance/insights.md`: clean photography only (no frames / collages / text cards),
+carousel opens on a face, a two-model frame when the shoot has two models, one look = one 5-7 slide carousel,
+one save-worthy craft / styling slide, reels hook with a face + motion in 1.5s and are written so a creator or
+event can be added as a collab. When a rule is broken on purpose, say why. Where it helps, point to a
+top-performing past post in `History/` (`Performance/posts.csv` rank) as the model for a shot.
+Show the study summary + the shot list (images + reel beats), listing which performance rules it follows,
+and **wait** for confirmation.
 
 ### Gate 4 - LOW-QUALITY drafts in Sample Generation -> user picks
 Write every job in `prompts.md` (job format in `higgsfield-playbook.md`), using the **DRAFT tier**:
@@ -171,7 +180,8 @@ Only for the drafts the user picked. **FINAL tier** (details in `higgsfield-play
    logo x / y / width / height printed.
 5. Read every promoted image (and reel frames): if the logo covers embroidery / neckline / hem ->
    `miraya.py relogo "<Shoot>" "<file>" --raise N`.
-6. Write `caption.md` (per `references/captions.md`; captions are never placed on the assets themselves): reel caption + image / carousel caption, each with target
+6. Write `caption.md` (per `references/captions.md` and the caption rules in `Performance/insights.md`;
+   captions are never placed on the assets themselves): reel caption + image / carousel caption, each with target
    keywords, hashtags, CTA; carousel order + alt text matching the promoted file numbers.
 7. Fill Claude's self-score in `generationScore.md` (template), leave "Your score" for the user.
 8. Report: file list, carousel order, logo position per file, where the caption is, and ask the user to score.

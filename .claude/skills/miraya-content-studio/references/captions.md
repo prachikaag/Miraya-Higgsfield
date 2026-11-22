@@ -7,6 +7,10 @@ Keep the user's two headings exactly:
 `# Reel Caption with Target Keywords` and `# Image/ Carousel Caption with Target Keywords`.
 
 ## Rules
+- Follow "Captions" in `Performance/insights.md` (built from @miraya_india's real results): open on a specific
+  reason to care (event, date, place, new drop), never a generic slogan; name Siliguri + Planet Mall; spell the
+  brand "Miraya"; ask for a save when there is a save-worthy slide; 8-12 hashtags led by the brand's consistent
+  ones; collab co-authors named in the first two lines.
 - Only facts the user or the outfit folder gave (fabric, handwork, price, sizes). Never invent a craft claim
   ("handwoven", "pure silk", "200 hours") that is not in the inputs.
 - No em dashes. Short lines. 1 CTA. Brand voice from brand.md (warm, poetic, light Hinglish).

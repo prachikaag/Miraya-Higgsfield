@@ -79,6 +79,11 @@ Only the picked drafts are made at the highest quality, then delivered to
 Logo rules in full: `.claude/skills/miraya-content-studio/references/logo-spec.md`.
 Colours always come from `References/colorPallete.md`.
 
+### Performance data
+Claude plans every shoot and caption with `Performance/insights.md`, built from Miraya's real Instagram
+results (clean photos beat graphic templates, faces and two-model shots win, one look = one carousel, reels and
+collabs bring new followers). After posting, share the numbers (or a new Instagram export) so the file stays current.
+
 ### Step 6 - Score it
 Claude fills its own score in `generationScore.md`. You add yours (1-5) for: Character consistency,
 Camera Movement, Outfit and Embroidery / Design Consistency, Font Colour Palette, Lighting, Character Movement.
@@ -100,6 +105,13 @@ References/                         INPUTS
 Logo/
   Studio-Project_optimized_500.png  master logo
   miraya-logo-no-tagline.png        generated automatically (tagline removed) - used on every asset
+
+History/                            PAST CONTENT (from the old Instagram export)
+  index.csv                         every asset with date, caption, music, collaborators, metrics
+  Instagram/Posts|Reels|Stories|Archived Posts/<YYYY-MM>/
+Performance/                        WHAT WORKED (read by Claude while planning and writing captions)
+  insights.md                       findings + rules for images, reels, captions
+  posts.csv, reels.csv, account.md  the data behind them; contact-sheets/ = all posts ranked
 
 Generations/                        OUTPUTS
   _learnings.md                     rules learned from your scores

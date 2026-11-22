@@ -32,6 +32,12 @@ for fast cuts) in a scratch folder, then Read the frames. Report a short **Refer
 framing / angle / move / action / light, transitions, on-screen text style, music feel / beat drops.
 Keep the structure and pacing; rebuild every shot with our model, outfit and location.
 
+## Past content and performance
+| Folder | Holds | Used for |
+|---|---|---|
+| `History/` | every image / video from the old Instagram export, dated; `History/index.csv` has caption, music, collaborators and metrics per asset | examples of what performed (look at top-ranked posts before planning) |
+| `Performance/` | `insights.md` (rules), `posts.csv` (43 posts ranked, format + shot type tags), `reels.csv`, `account.md` (audience, reach), `contact-sheets/` (all posts ranked, visual) | Gate 0 planning, Gate 3 shot list, captions |
+
 ## Outputs: `Generations/`
 
 Shoot name: **`<Model> in <Outfit> (<Location>)`**, e.g. `Ria in brown co-ord set (Garden outside Palace)`.

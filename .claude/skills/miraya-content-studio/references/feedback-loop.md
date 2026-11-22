@@ -28,6 +28,11 @@ After a shoot is rated, add 1-5 rules. Each rule:
 - Also keep a "What worked (keep verbatim)" section: exact prompt lines that scored 5.
 - Never delete the user's words; quote them.
 
+## Real-world results (after posting)
+`generationScore.md` measures how good the generation was. How it **performed** on Instagram goes into
+`Performance/posts.csv` (reach, likes, saves, shares, profile visits per post) when the user shares the numbers
+or a new export; then update the rules in `Performance/insights.md`. Both loops are read at Gate 0.
+
 ## Applying at Gate 0
 - Load all CONFIRMED rules for this shoot's scope, and TRIAL rules for weak axes.
 - For each axis with average < 3.5 across the last 3 rated shoots, add an explicit countermeasure in the
