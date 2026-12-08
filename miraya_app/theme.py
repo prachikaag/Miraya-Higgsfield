@@ -1,93 +1,99 @@
-"""90's look: Windows-95 style windows on a teal desktop, pixel fonts, marquee and blinking tags."""
+"""Modern look: lime-yellow canvas, white rounded cards, bold type, hover and entrance animations."""
 
 import streamlit as st
 
-CSS = """
+LIME = "#E4FF4F"
+INK = "#0F1115"
+
+CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
 
-html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {
-  background-color: #008080 !important;
-  background-image: radial-gradient(#0a9a9a 1px, transparent 1px) !important;
-  background-size: 6px 6px !important;
-}
-[data-testid="stHeader"] { background: transparent !important; }
-[data-testid="stSidebar"] { background: #C0C0C0 !important; border-right: 3px outset #fff; }
-[data-testid="stSidebar"] * { color: #000 !important; }
+html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {{
+  background: radial-gradient(1200px 600px at 85% -10%, #F4FFB0 0%, transparent 60%), {LIME} !important;
+}}
+[data-testid="stHeader"] {{ background: transparent !important; }}
+[data-testid="stSidebar"] {{ background: {INK} !important; }}
+[data-testid="stSidebar"] * {{ color: #F5F7EE !important; }}
+[data-testid="stSidebar"] [role="radiogroup"] label {{ padding: 8px 12px; border-radius: 12px; transition: background .2s; }}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {{ background: rgba(228,255,79,.15); }}
+[data-testid="stSidebar"] .stButton > button {{ background: transparent !important; border-color: #F5F7EE !important; }}
 
-.block-container { max-width: 1100px; }
+.block-container {{ max-width: 1680px !important; padding: 2rem 3rem 4rem !important; }}
 
-h1, h2, h3, h4 { font-family: 'Press Start 2P', monospace !important; color: #000; line-height: 1.5 !important; }
-p, li, label, span, div, input, textarea { font-family: 'VT323', 'Courier New', monospace; font-size: 1.15rem; }
-p, li { line-height: 1.25 !important; }
-[class*="st-key-win"] { padding: 14px !important; }
-code, pre { font-family: 'Courier New', monospace !important; font-size: 0.85rem !important; }
+html, body, p, li, label, input, textarea, button, .card details div, .chip, .stat span, .sub {{ font-family: 'Inter', sans-serif !important; }}
+h1, h2, h3, h4 {{ font-family: 'Space Grotesk', sans-serif !important; letter-spacing: -0.02em; }}
 
-/* Streamlit containers with border -> Win95 windows */
-[data-testid="stVerticalBlockBorderWrapper"], [class*="st-key-win"] {
-  background: #C0C0C0 !important;
-  border: 3px outset #ffffff !important;
-  border-radius: 0 !important;
-  box-shadow: 4px 4px 0 #000;
-}
+/* cards */
+[class*="st-key-win"] {{
+  background: #FFFFFF !important; border-radius: 24px !important; padding: 26px !important;
+  box-shadow: 0 1px 0 rgba(15,17,21,.06), 0 24px 48px -28px rgba(15,17,21,.45) !important;
+  border: 1px solid rgba(15,17,21,.06) !important; animation: rise .5s ease both;
+}}
+[data-testid="stVerticalBlockBorderWrapper"] {{ border-radius: 24px !important; }}
+@keyframes rise {{ from {{ opacity:0; transform: translateY(14px); }} to {{ opacity:1; transform:none; }} }}
 
-/* Buttons */
-.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] > button {
-  background: #C0C0C0 !important; color: #000 !important;
-  border: 3px outset #ffffff !important; border-radius: 0 !important;
-  font-family: 'Press Start 2P', monospace !important; font-size: 0.65rem !important;
-  padding: 0.6rem 1rem !important; box-shadow: 2px 2px 0 #000;
-}
-.stButton > button:active, [data-testid="stFormSubmitButton"] > button:active { border-style: inset !important; }
-.stButton > button[kind^="primary"], [data-testid="stFormSubmitButton"] > button[kind^="primary"] {
-  background: #000080 !important; color: #fff !important;
-}
+/* buttons */
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] > button {{
+  border-radius: 999px !important; border: 1.5px solid {INK} !important; background: #fff !important;
+  color: {INK} !important; font-weight: 600 !important; padding: .55rem 1.3rem !important;
+  transition: transform .15s ease, box-shadow .15s ease;
+}}
+.stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {{
+  transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgba(15,17,21,.55);
+}}
+.stButton > button[kind^="primary"], [data-testid="stFormSubmitButton"] > button[kind^="primary"] {{
+  background: {INK} !important; color: {LIME} !important;
+}}
+.stButton > button[kind^="primary"] *, [data-testid="stFormSubmitButton"] > button[kind^="primary"] * {{ color: {LIME} !important; }}
+input, textarea, [data-baseweb="select"] > div {{ border-radius: 14px !important; }}
 
-/* Inputs */
-input, textarea, [data-baseweb="select"] > div {
-  background: #fff !important; border-radius: 0 !important; border: 2px inset #808080 !important;
-}
+/* hero */
+.hero-wrap {{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin: 8px 0 32px; }}
+.eyebrow {{ display:inline-flex; gap:8px; align-items:center; background:{INK}; color:{LIME}; border-radius:999px;
+  padding:6px 14px; font-weight:600; font-size:.85rem; }}
+.eyebrow .dot {{ width:8px; height:8px; border-radius:50%; background:{LIME}; animation: pulse 1.6s infinite; }}
+@keyframes pulse {{ 0%,100% {{ opacity:1; transform:scale(1); }} 50% {{ opacity:.35; transform:scale(.6); }} }}
+.hero {{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size: clamp(2.6rem, 5.4vw, 5.4rem);
+  line-height: 1.04; letter-spacing:-0.045em; color:{INK}; margin: 16px 0 18px; }}
+.hero em {{ font-style:normal; background:{INK}; color:{LIME}; padding: 0 .2em .06em; border-radius: 16px; display:inline-block; line-height:1.05; }}
+.sub {{ font-size:1.15rem; max-width: 640px; color:#2A2E36; }}
+.stats {{ display:flex; gap:12px; flex-wrap:wrap; }}
+.stat {{ background: rgba(255,255,255,.65); backdrop-filter: blur(8px); border-radius:18px; padding:14px 20px;
+  min-width:130px; transition: transform .2s; }}
+.stat:hover {{ transform: translateY(-4px); }}
+.stat b {{ font-family:'Space Grotesk'; font-size:1.7rem; display:block; color:{INK}; }}
+.stat span {{ color:#3A3F48; font-size:.85rem; }}
 
-.win { background:#C0C0C0; border:3px outset #fff; box-shadow:4px 4px 0 #000; margin: 0 0 18px 0; }
-.win-title {
-  background: linear-gradient(90deg, #000080, #1084d0); color:#fff;
-  font-family:'Press Start 2P', monospace; font-size:0.7rem; padding:6px 8px;
-  display:flex; justify-content:space-between; align-items:center;
-}
-.win-title .btns span {
-  display:inline-block; width:16px; height:14px; margin-left:3px; background:#C0C0C0;
-  border:2px outset #fff; color:#000; font-size:0.55rem; text-align:center; line-height:10px;
-}
-.win-body { padding: 14px 16px; color:#000; font-family:'VT323', monospace; font-size:1.25rem; }
+/* flow */
+.flow {{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; align-items:start; }}
+.card {{ background:#fff; border-radius:22px; padding:20px; border:1px solid rgba(15,17,21,.07);
+  transition: transform .22s ease, box-shadow .22s ease; animation: rise .5s ease both; }}
+.card:hover {{ transform: translateY(-6px); box-shadow: 0 26px 40px -22px rgba(15,17,21,.5); }}
+.card:hover .num {{ background:{LIME}; color:{INK}; transform: rotate(-8deg); }}
+.card .num {{ width:44px; height:44px; border-radius:14px; background:{INK}; color:{LIME}; display:flex;
+  align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; transition: all .22s; }}
+.card h4 {{ margin: 14px 0 6px; font-size:1.1rem; color:{INK}; }}
+.card p {{ margin:0; font-size:.93rem; color:#3A3F48; line-height:1.45; }}
+.card details {{ margin-top:10px; }}
+.card details summary {{ cursor:pointer; list-style:none; font-weight:600; font-size:.85rem; color:{INK}; }}
+.card details summary::-webkit-details-marker {{ display:none; }}
+.card details summary::after {{ content:" +"; }}
+.card details[open] summary::after {{ content:" −"; }}
+.card details div {{ font-size:.88rem; color:#3A3F48; margin-top:6px; line-height:1.45; }}
+.chip {{ display:inline-block; margin-top:12px; border-radius:999px; padding:4px 10px; font-size:.75rem; font-weight:600; color:{INK}; }}
+.chip.you {{ background:#EEF0E6; }} .chip.claude {{ background:#FFE1CC; }} .chip.hf {{ background:#D6F0FF; }}
 
-.hero {
-  text-align:center; color:#ffff00; font-family:'Press Start 2P', monospace;
-  font-size: 2.1rem; text-shadow: 4px 4px 0 #ff00ff, 8px 8px 0 #000; margin: 10px 0 4px 0;
-}
-.sub { text-align:center; color:#fff; font-family:'VT323', monospace; font-size:1.6rem; text-shadow: 2px 2px 0 #000; }
-marquee { background:#000; color:#00ff00; font-family:'VT323', monospace; font-size:1.4rem; padding:4px 0; border:2px inset #808080; }
+.section-title {{ font-family:'Space Grotesk'; font-weight:700; font-size:1.7rem; margin: 6px 0 14px; color:{INK};
+  display:flex; gap:10px; align-items:center; letter-spacing:-0.02em; }}
+.section-title .tag {{ font-size:.78rem; background:{INK}; color:{LIME}; padding:4px 10px; border-radius:999px; font-family:'Inter'; }}
 
-@keyframes blink { 50% { opacity: 0; } }
-.blink { animation: blink 1s steps(1) infinite; color:#ff0000; font-family:'Press Start 2P', monospace; font-size:0.6rem; }
-.new { background:#ff0000; color:#ffff00; font-family:'Press Start 2P', monospace; font-size:0.55rem; padding:2px 5px; margin-left:6px; animation: blink 1s steps(1) infinite; }
-
-.step { display:flex; gap:14px; align-items:flex-start; background:#fff; border:2px inset #808080; padding:10px 12px; }
-.step .num {
-  min-width:46px; height:46px; background:#000080; color:#ffff00; font-family:'Press Start 2P', monospace;
-  display:flex; align-items:center; justify-content:center; border:3px outset #4040ff; font-size:0.9rem;
-}
-.step .txt .ttl, .step .txt .ttl * { font-family:'Press Start 2P', monospace; font-size:0.7rem !important; display:block; margin-bottom:6px; color:#000080; font-family:"Press Start 2P", monospace !important; }
-.arrow { text-align:center; color:#000; font-family:'Press Start 2P', monospace; font-size:0.9rem; margin:4px 0; }
-.who { display:inline-block; font-family:'Press Start 2P', monospace; font-size:0.5rem; padding:3px 6px; margin-top:6px; border:2px outset #fff; }
-.who.you { background:#ffff00; } .who.claude { background:#ff99cc; } .who.hf { background:#99ffcc; }
-
-.bar { display:flex; gap:3px; border:2px inset #808080; background:#fff; padding:3px; margin-top:8px; }
-.bar div { flex:1; height:16px; background:#000080; }
-.bar div.off { background:#fff; }
-
-.footer { text-align:center; color:#fff; font-family:'VT323', monospace; font-size:1.2rem; text-shadow:1px 1px 0 #000; margin-top:24px; }
-.badge { display:inline-block; background:#000; color:#00ff00; border:2px outset #808080; padding:2px 8px; margin:0 4px; font-family:'VT323', monospace; }
-hr { border-top: 2px groove #fff !important; }
+.bar {{ height:10px; border-radius:999px; background: rgba(255,255,255,.18); overflow:hidden; margin-top:10px; }}
+.bar div {{ height:100%; background:{LIME}; border-radius:999px; transition: width .6s ease; }}
+.info-card {{ background:{INK}; border-radius:24px; padding:22px 24px; margin-top:16px; animation: rise .6s ease both; }}
+.info-card, .info-card p, .info-card div {{ color:#D9DCCF; font-size:.95rem; line-height:1.5; }}
+.info-card b {{ color:{LIME}; }}
+.footer {{ text-align:center; margin-top:40px; color:#3A3F48; font-size:.9rem; }}
 </style>
 """
 
@@ -96,23 +102,16 @@ def apply():
     st.markdown(CSS, unsafe_allow_html=True)
 
 
+def title_bar(title: str, tag: str = ""):
+    t = f'<span class="tag">{tag}</span>' if tag else ""
+    st.markdown(f'<div class="section-title">{title}{t}</div>', unsafe_allow_html=True)
+
+
 def window(title: str, body_html: str):
-    st.markdown(
-        f"""<div class="win"><div class="win-title"><span>{title}</span>
-        <span class="btns"><span>_</span><span>□</span><span>×</span></span></div>
-        <div class="win-body">{body_html}</div></div>""",
-        unsafe_allow_html=True,
-    )
-
-
-def title_bar(title: str):
-    st.markdown(
-        f"""<div class="win" style="margin-bottom:0"><div class="win-title"><span>{title}</span>
-        <span class="btns"><span>_</span><span>□</span><span>×</span></span></div></div>""",
-        unsafe_allow_html=True,
-    )
+    st.markdown(f'<div class="info-card"><b>{title}</b><br><br>{body_html}</div>', unsafe_allow_html=True)
 
 
 def progress(done: int, total: int):
-    cells = "".join("<div></div>" if i < done else '<div class="off"></div>' for i in range(total))
-    st.markdown(f'<div class="bar">{cells}</div>', unsafe_allow_html=True)
+    pct = round(100 * done / total)
+    st.markdown(f'<div class="bar"><div style="width:{pct}%"></div></div>', unsafe_allow_html=True)
+    st.caption(f"{done} of {total} steps done")

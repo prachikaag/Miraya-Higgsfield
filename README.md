@@ -294,9 +294,9 @@ Needs only macOS with Python 3 and the Xcode Command Line Tools (`swiftc`). No f
 
 ---
 
-## Web app (Streamlit)
+## Web app: Video generator via Higgsfield (Streamlit)
 
-`streamlit_app.py` is a browser version of this studio with a 90s-style landing page that shows the whole flow.
+`streamlit_app.py` is a browser version of this studio (lime-yellow, modern UI) with a landing page that walks through the whole flow.
 Every visitor signs in with **their own** keys, so all prompts and renders are paid from their accounts:
 - **Claude**: an Anthropic API key from console.anthropic.com (API credits; a Claude.ai chat plan can't be used by other apps).
 - **Higgsfield**: an API Key ID + Secret from console.higgsfield.ai (charged to their Higgsfield API balance).

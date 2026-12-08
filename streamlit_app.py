@@ -1,4 +1,4 @@
-"""Miraya x Higgsfield Content Studio - Streamlit app.
+"""Video generator via Higgsfield - Streamlit app.
 
 Every visitor signs in with their OWN Claude (Anthropic API) key and Higgsfield API key, so every prompt and every
 generation is paid from their own accounts. Keys stay in the browser session only.
@@ -14,7 +14,7 @@ import streamlit as st
 from miraya_app import studio, theme
 from miraya_app.clients import CLAUDE_MODELS, Claude, Higgsfield, HiggsfieldError, extract_json
 
-st.set_page_config(page_title="Miraya x Higgsfield Studio", page_icon="🦚", layout="wide")
+st.set_page_config(page_title="Video generator via Higgsfield", page_icon="🎬", layout="wide")
 theme.apply()
 
 ss = st.session_state
@@ -27,15 +27,22 @@ ss.setdefault("ref_urls", {})
 ss.setdefault("refs_field", studio.REFS_FIELD)
 
 FLOW = [
-    ("SIGN IN", "Log in with your own Claude API key and Higgsfield API key. All prompts and renders use YOUR credits.", "you"),
-    ("PICK THE LOOK", "Choose a model, an outfit and a location from References, or upload your own photos. The outfit is never invented.", "you"),
-    ("CHARACTER SHEET", "Claude studies the photos and writes the prompt. Higgsfield (Seedream) renders one 16:9, 3-panel sheet on soft grey. You approve or fix it.", "claude"),
-    ("IMAGE DRAFTS", "Claude plans the 4:5 shot list. Higgsfield renders cheap 1k drafts, one output each. You tick the ones you like.", "hf"),
-    ("FINALS + LOGO", "Picked drafts are re-rendered at the highest quality, then the gold Miraya logo is stamped bottom-centre at 1080x1350.", "hf"),
-    ("REEL PROMPTS", "Claude writes Seedance 2.5 reel prompts (9:16). You paste them into Higgsfield and generate the reel there.", "claude"),
-    ("CAPTION + SCORE", "Claude writes the reel and carousel captions with keywords. You score the shoot 1-5 so the next one is better.", "you"),
+    ("Sign in", "Connect your own Claude and Higgsfield API keys.", "you",
+     "Every prompt and every render is billed to your accounts. Keys stay in this browser session only."),
+    ("Pick the look", "Choose a model, an outfit and a location, or upload your own photos.", "you",
+     "The outfit always comes from real photos. No outfit photo, no shoot."),
+    ("Character sheet", "Claude writes the prompt, Higgsfield renders a 16:9, 3-panel sheet.", "claude",
+     "Front and back full-length plus a face close-up on soft grey. Claude can check it against the outfit before you approve."),
+    ("Image drafts", "Claude plans the shots; Higgsfield renders quick 4:5 drafts.", "hf",
+     "One output per shot at 1k so you spend little while choosing. Tick the drafts you like."),
+    ("Finals + logo", "Picked drafts are re-rendered at top quality with the logo.", "hf",
+     "Delivered at 1080x1350 with the Miraya logo bottom-centre. Nudge it up if it covers embroidery."),
+    ("Video prompts", "Claude writes Seedance 2.5 reel prompts in 9:16.", "claude",
+     "Paste them into Higgsfield to generate the video, with the list of files to attach in order."),
+    ("Caption + score", "Captions with keywords, then you score the shoot.", "you",
+     "Your 1-5 scores become notes for the next shoot."),
 ]
-WHO = {"you": ("YOU", "you"), "claude": ("CLAUDE", "claude"), "hf": ("HIGGSFIELD", "hf")}
+WHO = {"you": "You", "claude": "Claude", "hf": "Higgsfield"}
 
 
 def signed_in() -> bool:
@@ -52,74 +59,69 @@ def hf() -> Higgsfield:
 
 # ------------------------------------------------------------------ landing
 def landing():
-    st.markdown('<div class="hero">MIRAYA x HIGGSFIELD</div>', unsafe_allow_html=True)
-    st.markdown('<div class="sub">~*~ the AI content studio for @miraya_india ~*~</div>', unsafe_allow_html=True)
     st.markdown(
-        "<marquee scrollamount='6'>★ WELCOME TO THE STUDIO ★ character sheets ★ 4:5 carousels ★ 9:16 reels ★ "
-        "captions ★ sign in with YOUR Claude + Higgsfield accounts ★ best viewed at 800x600 ★</marquee>",
+        """<div class="hero-wrap"><div>
+        <span class="eyebrow"><span class="dot"></span>Powered by Claude + Higgsfield</span>
+        <div class="hero">Video generator<br>via <em>Higgsfield</em></div>
+        <div class="sub">From outfit photos to Instagram-ready images and reel prompts in seven guided steps.
+        Bring your own keys; you only pay for what you make.</div></div>
+        <div class="stats"><div class="stat"><b>9:16</b><span>reels</span></div>
+        <div class="stat"><b>4:5</b><span>carousel images</span></div>
+        <div class="stat"><b>7</b><span>guided steps</span></div></div></div>""",
         unsafe_allow_html=True,
     )
-    st.write("")
 
-    left, right = st.columns([3, 2], gap="large")
+    left, right = st.columns([5, 2], gap="large")
     with left:
-        theme.title_bar("C:\\MIRAYA\\WHAT_TO_EXPECT.EXE")
-        with st.container(border=True, key="win_1"):
-            st.markdown('<span class="blink">► HOW A SHOOT WORKS ◄</span>', unsafe_allow_html=True)
-            for i, (name, text, who) in enumerate(FLOW, 1):
-                label, cls = WHO[who]
-                st.markdown(
-                    f'<div class="step"><div class="num">{i:02d}</div><div class="txt"><span class="ttl">{name}</span>{text}'
-                    f'<br><span class="who {cls}">DONE BY: {label}</span></div></div>',
-                    unsafe_allow_html=True,
-                )
-                if i < len(FLOW):
-                    st.markdown('<div class="arrow">▼</div>', unsafe_allow_html=True)
-            st.markdown("<br>Every step is a <b>gate</b>: nothing moves on until you say yes.", unsafe_allow_html=True)
-            theme.progress(0, len(FLOW))
+        theme.title_bar("What to expect", "hover or tap a step")
+        cards = "".join(
+            f'<div class="card" style="animation-delay:{i * 70}ms"><div class="num">{i:02d}</div><h4>{name}</h4>'
+            f'<p>{text}</p><details><summary>More</summary><div>{more}</div></details>'
+            f'<span class="chip {who}">Done by {WHO[who]}</span></div>'
+            for i, (name, text, who, more) in enumerate(FLOW, 1)
+        )
+        st.markdown(f'<div class="flow">{cards}</div>', unsafe_allow_html=True)
+        st.write("")
+        st.info("Every step is a checkpoint: nothing moves on until you approve it.", icon="✅")
 
     with right:
         login_box()
         theme.window(
-            "README.TXT",
-            "<b>Why two logins?</b><br>Claude writes every prompt, plan and caption. Higgsfield renders every image. "
-            "Both bill the account whose key you enter, never the site owner.<br><br>"
-            "<b>Where are my keys kept?</b><br>Only in this browser session. They are not saved, logged or shared, "
-            "and they are gone when you close the tab or press LOG OFF.<br><br>"
-            "<b>Claude key:</b> console.anthropic.com → API Keys (uses API credits; a Claude.ai chat plan can't be used by other apps).<br>"
-            "<b>Higgsfield key:</b> console.higgsfield.ai → API Keys (Key ID + Secret; uses your API balance).",
+            "Good to know",
+            "<b>Why two logins?</b> Claude writes the prompts, plans and captions; Higgsfield renders the images. "
+            "Both bill the account whose key you enter.<br><br>"
+            "<b>Your keys</b> stay in this browser session only. They are never saved or logged and are gone when "
+            "you close the tab or sign out.<br><br>"
+            "<b>Claude key:</b> console.anthropic.com → API Keys (API credits; a Claude.ai chat plan can't be used by other apps).<br>"
+            "<b>Higgsfield key:</b> console.higgsfield.ai → API Keys (Key ID + Secret).",
         )
 
-    st.markdown(
-        '<div class="footer">Made with ♥ in Siliguri &nbsp;<span class="badge">HTML 3.2</span>'
-        '<span class="badge">NETSCAPE NOW!</span><span class="badge">Y2K READY</span></div>',
-        unsafe_allow_html=True,
-    )
+    st.markdown('<div class="footer">Video generator via Higgsfield · made in Siliguri</div>', unsafe_allow_html=True)
 
 
 def login_box():
-    theme.title_bar("LOGIN.EXE <span class='new'>NEW!</span>")
+    theme.title_bar("Sign in", "your keys")
     with st.container(border=True, key="win_2"):
         with st.form("login"):
-            st.markdown("**1. CLAUDE** (Anthropic API)")
+            st.markdown("**Claude** · Anthropic API")
             ck = st.text_input("Claude API key", type="password", placeholder="sk-ant-...")
             model_label = st.selectbox("Claude model", list(CLAUDE_MODELS))
-            st.markdown("**2. HIGGSFIELD** (API)")
+            st.markdown("**Higgsfield** · API")
             hk = st.text_input("Higgsfield Key ID", type="password")
             hs = st.text_input("Higgsfield Key Secret", type="password")
-            go = st.form_submit_button("▶ LOG ON", type="primary", use_container_width=True)
+            go = st.form_submit_button("Sign in  →", type="primary", use_container_width=True)
         if go:
             if not (ck and hk and hs):
                 st.error("Fill in all three fields.")
                 return
             ok = True
-            with st.spinner("Dialing up Claude..."):
+            with st.spinner("Checking your Claude key..."):
                 try:
                     Claude(ck, CLAUDE_MODELS[model_label]).validate()
                 except Exception as e:  # noqa: BLE001
                     ok = False
                     st.error(f"Claude login failed: {type(e).__name__}. Check the key at console.anthropic.com.")
-            with st.spinner("Dialing up Higgsfield..."):
+            with st.spinner("Checking your Higgsfield key..."):
                 try:
                     Higgsfield(hk, hs).validate()
                 except Exception as e:  # noqa: BLE001
@@ -196,7 +198,7 @@ def need(*keys) -> bool:
 
 # ------------------------------------------------------------------ steps
 def step_setup():
-    theme.title_bar("STEP 02 - PICK THE LOOK")
+    theme.title_bar("Pick the look", "Step 2")
     with st.container(border=True, key="win_3"):
         c1, c2, c3 = st.columns(3)
         with c1:
@@ -206,7 +208,7 @@ def step_setup():
         with c3:
             loc, l_imgs, l_notes = pick_images("Locations", "Location", "loc")
         extra = st.text_area("Anything else? (styling, jewellery, mood, occasion)", height=80)
-        if st.button("✔ CONFIRM LOOK", type="primary"):
+        if st.button("Confirm look  ✓", type="primary"):
             if not (m and o and loc):
                 st.error("Name the model, outfit and location.")
             elif not o_imgs:
@@ -219,13 +221,13 @@ def step_setup():
 
 
 def step_sheet():
-    theme.title_bar("STEP 03 - CHARACTER SHEET")
+    theme.title_bar("Character sheet", "Step 3")
     if not need("outfit_imgs"):
         return
     s = ss.shoot
     with st.container(border=True, key="win_4"):
         st.write(f"**{shoot_name(s)}** - one 16:9 image, 3 panels on soft grey: front headless, back headless, face close-up.")
-        if st.button("✎ CLAUDE: WRITE THE SHEET PROMPT"):
+        if st.button("✨ Claude: write the sheet prompt"):
             with st.spinner("Claude is studying the outfit..."):
                 s["sheet_prompt"] = claude().ask(
                     studio.rules_context("image-shots.md", "higgsfield-playbook.md"),
@@ -236,7 +238,7 @@ def step_sheet():
         if s.get("sheet_prompt"):
             s["sheet_prompt"] = st.text_area("Prompt (edit freely)", s["sheet_prompt"], height=200)
             cost_line("character_sheet", s["sheet_prompt"])
-            if st.button("▶ HIGGSFIELD: RENDER SHEET (1 output)", type="primary"):
+            if st.button("Render sheet on Higgsfield  →", type="primary"):
                 try:
                     s["sheet"] = render("character_sheet", s["sheet_prompt"], s["model_imgs"] + s["outfit_imgs"])
                 except Exception as e:  # noqa: BLE001
@@ -244,14 +246,14 @@ def step_sheet():
         if s.get("sheet"):
             st.image(s["sheet"], use_container_width=True)
             c1, c2 = st.columns(2)
-            if c1.button("🔍 CLAUDE: CHECK AGAINST OUTFIT"):
+            if c1.button("🔍 Claude: check against outfit"):
                 with st.spinner("Checking..."):
                     s["sheet_review"] = claude().ask(
                         studio.rules_context("image-shots.md"),
                         "First image is the generated character sheet, the rest are the real outfit photos. List every "
                         "difference in outfit, embroidery, fabric, styling and panel layout, then suggest ONE fix.",
                         [studio.to_jpeg(s["sheet"])] + s["outfit_imgs"][:6], 1500)
-            c2.download_button("💾 SAVE SHEET", s["sheet"], f"{shoot_name(s)} - character-sheet.jpg")
+            c2.download_button("⬇ Download sheet", s["sheet"], f"{shoot_name(s)} - character-sheet.jpg")
             if s.get("sheet_review"):
                 st.markdown(s["sheet_review"])
             if st.checkbox("I approve this character sheet", value=s.get("sheet_ok", False)):
@@ -259,13 +261,13 @@ def step_sheet():
 
 
 def step_drafts():
-    theme.title_bar("STEP 04 - IMAGE DRAFTS (4:5, 1k)")
+    theme.title_bar("Image drafts", "Step 4 · 4:5 · 1k")
     if not need("sheet_ok"):
         return
     s = ss.shoot
     with st.container(border=True, key="win_5"):
         n = st.slider("How many shots in the carousel plan?", 3, 8, 5)
-        if st.button("✎ CLAUDE: PLAN THE SHOTS"):
+        if st.button("✨ Claude: plan the shots"):
             with st.spinner("Planning the shot list..."):
                 txt = claude().ask(
                     studio.rules_context("image-shots.md", "higgsfield-playbook.md"),
@@ -281,7 +283,7 @@ def step_drafts():
         for i, shot in enumerate(s.get("shots", [])):
             with st.expander(f"img-{i + 1:02d} · {shot['title']}", expanded=not shot.get("draft")):
                 shot["prompt"] = st.text_area("Prompt", shot["prompt"], key=f"p{i}", height=150)
-                if st.button(f"▶ RENDER DRAFT img-{i + 1:02d}", key=f"r{i}"):
+                if st.button(f"Render draft img-{i + 1:02d}  →", key=f"r{i}"):
                     try:
                         shot["draft"] = render("image_draft", shot["prompt"], refs)
                     except Exception as e:  # noqa: BLE001
@@ -296,7 +298,7 @@ def step_drafts():
 
 
 def step_finals():
-    theme.title_bar("STEP 05 - FINALS + LOGO")
+    theme.title_bar("Finals + logo", "Step 5 · 1080x1350")
     picked = [x for x in ss.shoot.get("shots", []) if x.get("picked")]
     if not picked:
         st.warning("Pick at least one draft in step 04.")
@@ -308,7 +310,7 @@ def step_finals():
                  "bottom edge y=1270). Raise it in 40 px steps if it covers embroidery.")
         for i, shot in enumerate(picked):
             st.markdown(f"**final-img-{i + 1:02d} · {shot['title']}**")
-            if st.button(f"▶ RENDER FINAL {i + 1:02d}", key=f"f{i}"):
+            if st.button(f"Render final {i + 1:02d}  →", key=f"f{i}"):
                 try:
                     shot["final"] = render("image_final", shot["prompt"], [shot["draft"]] + refs)
                 except Exception as e:  # noqa: BLE001
@@ -319,13 +321,13 @@ def step_finals():
                     out, pos = studio.stamp_logo(shot["final"], raise_n)
                     st.image(out, width=360)
                     st.caption(f"Logo at x={pos['x']}, y={pos['y']}, {pos['width']}x{pos['height']} px")
-                    st.download_button("💾 DOWNLOAD 1080x1350", out, f"{i + 1:02d} - {shot['title']}.jpg", key=f"d{i}")
+                    st.download_button("⬇ Download 1080x1350", out, f"{i + 1:02d} - {shot['title']}.jpg", key=f"d{i}")
                 except ValueError as e:
                     st.error(str(e))
 
 
 def step_reels():
-    theme.title_bar("STEP 06 - REEL PROMPTS (Seedance 2.5, 9:16)")
+    theme.title_bar("Video prompts", "Step 6 · Seedance 2.5 · 9:16")
     if not need("sheet_ok"):
         return
     s = ss.shoot
@@ -333,7 +335,7 @@ def step_reels():
         st.write("Reels are generated by you in the Higgsfield app. Claude writes the prompts and tells you what to attach.")
         secs = st.select_slider("Reel length (seconds)", [8, 10, 15, 20, 30], 15)
         ref = st.file_uploader("Optional reference reel / frames to copy the pacing from", type=["png", "jpg", "jpeg"], accept_multiple_files=True)
-        if st.button("✎ CLAUDE: WRITE REEL PROMPTS"):
+        if st.button("✨ Claude: write video prompts"):
             with st.spinner("Directing..."):
                 s["reels"] = claude().ask(
                     studio.rules_context("reel-direction.md", "higgsfield-seedance-prompt-writer.md", "higgsfield-acting-director.md"),
@@ -343,16 +345,16 @@ def step_reels():
                     [studio.to_jpeg(s["sheet"])] + s["outfit_imgs"][:4] + [studio.to_jpeg(f.getvalue()) for f in ref or []][:4], 8000)
         if s.get("reels"):
             st.markdown(s["reels"])
-            st.download_button("💾 SAVE PROMPTS", s["reels"], f"{shoot_name(s)} - reel prompts.md")
+            st.download_button("⬇ Download prompts", s["reels"], f"{shoot_name(s)} - reel prompts.md")
 
 
 def step_caption():
-    theme.title_bar("STEP 07 - CAPTION + SCORE")
+    theme.title_bar("Caption + score", "Step 7")
     if not need("sheet_ok"):
         return
     s = ss.shoot
     with st.container(border=True, key="win_8"):
-        if st.button("✎ CLAUDE: WRITE CAPTIONS"):
+        if st.button("✨ Claude: write captions"):
             titles = ", ".join(x["title"] for x in s.get("shots", []) if x.get("picked"))
             with st.spinner("Writing..."):
                 s["caption"] = claude().ask(
@@ -362,7 +364,7 @@ def step_caption():
                     [studio.to_jpeg(s["sheet"])], 3000)
         if s.get("caption"):
             s["caption"] = st.text_area("caption.md", s["caption"], height=320)
-            st.download_button("💾 SAVE caption.md", s["caption"], "caption.md")
+            st.download_button("⬇ Download caption.md", s["caption"], "caption.md")
 
         st.markdown("---\n**Your score (1-5)**")
         axes = ["Character consistency", "Camera Movement", "Outfit and Embroidery / Design Consistency",
@@ -371,11 +373,11 @@ def step_caption():
         note = st.text_area("Notes for next time")
         md = f"# Generation score - {shoot_name(s)}\nDate: {date.today()}\n\n| Axis | Your score |\n|---|---|\n" + \
              "\n".join(f"| {a} | {v} |" for a, v in scores.items()) + f"\n\nNotes: {note}\n"
-        st.download_button("💾 SAVE generationScore.md", md, "generationScore.md")
+        st.download_button("⬇ Download generationScore.md", md, "generationScore.md")
 
 
 def advanced():
-    theme.title_bar("CONTROL PANEL")
+    theme.title_bar("Settings", "Higgsfield endpoints")
     with st.container(border=True, key="win_9"):
         st.write("Higgsfield API endpoints used for each job. Change these if Higgsfield renames a model or you want "
                  "a different one (see docs.higgsfield.ai for endpoint ids and parameters).")
@@ -388,7 +390,7 @@ def advanced():
             except json.JSONDecodeError:
                 st.error("Not valid JSON; keeping the previous value.")
         ss.refs_field = st.text_input("Reference images field name", ss.refs_field)
-        if st.button("↺ RESET TO DEFAULTS"):
+        if st.button("Reset to defaults"):
             ss.jobs = copy.deepcopy(studio.DEFAULT_JOBS)
             st.rerun()
 
@@ -399,25 +401,25 @@ STEPS = {
     "03 · Character sheet": step_sheet,
     "04 · Image drafts": step_drafts,
     "05 · Finals + logo": step_finals,
-    "06 · Reel prompts": step_reels,
+    "06 · Video prompts": step_reels,
     "07 · Caption + score": step_caption,
-    "⚙ Control panel": advanced,
+    "⚙ Settings": advanced,
 }
 
 if not signed_in():
     landing()
 else:
     with st.sidebar:
-        st.markdown("### 🦚 MIRAYA")
+        st.markdown("### 🎬 Video generator")
         st.caption(f"Signed in · Claude: {ss.claude_model} · Higgsfield: key …{ss.hf_key[0][-4:]}")
         page = st.radio("Go to", list(STEPS), label_visibility="collapsed")
         s = ss.shoot
         done = 1 + bool(s.get("outfit_imgs")) + bool(s.get("sheet_ok")) + any(x.get("draft") for x in s.get("shots", [])) \
             + any(x.get("final") for x in s.get("shots", [])) + bool(s.get("reels")) + bool(s.get("caption"))
         theme.progress(done, len(FLOW))
-        if st.button("⏻ LOG OFF"):
+        if st.button("Sign out"):
             for k in list(ss.keys()):
                 del ss[k]
             st.rerun()
-    st.markdown('<div class="hero" style="font-size:1.3rem">MIRAYA STUDIO</div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero" style="font-size:2.4rem;margin-top:0">Video generator via <em>Higgsfield</em></div>', unsafe_allow_html=True)
     STEPS[page]()
