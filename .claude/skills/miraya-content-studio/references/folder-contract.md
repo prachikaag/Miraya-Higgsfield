@@ -4,11 +4,11 @@
 
 | Folder | Holds | Role in generation | Locked? |
 |---|---|---|---|
-| `Models/<Name>/` (e.g. Ria, Seema) | Face + body photos of the model: front, 3/4, profile, full-length ideal | Identity. `@char_<name>` | YES - face, skin tone, hair, build |
+| `Models/<Name>/` (e.g. Ria, Seema) | `model.md` (identity spec) + the model sheet: Soul 2.0, 16:9, 3 panels (full-length front without face, full-length back without face, close-up front with face), plain white half-sleeve tee + blue denim + white sneakers. `_candidates/` holds unpicked batch outputs. Real photos of a model are fine too | Identity. `@char_<name>` | YES - face, skin tone, hair, build |
 | `Outfits/<outfit name>/` (e.g. brown co-ord set, purple dhoti skirt) | Product photos of the garment: flat, on hanger/mannequin, close-ups of embroidery, optional `details.md/.txt` with fabric + handwork facts; optional styling photos (jewellery, bangles, shoes, hairstyle) | Wardrobe + styling. `@outfit_<slug>` | YES - every piece, colour, motif, placement; styling locked once the character sheet is confirmed |
 | `Locations/<location>/` (e.g. Garden outside Palace, Studio with White Background) | Photos of the set | Environment. `@loc_<slug>` | Layout + mood; light may be re-directed |
 | `Pose reference for still shots/<Category>/` | Pose / framing references for 4:5 stills | Composition + pose only, never face or outfit | No |
-| `VideoReference/<Category>/` | Reference reels (mp4/mov) or screenshots | Structure, pacing, camera moves, hook | No - rebuild every shot with our model + outfit |
+| `VideoReference/<Category>/` | Reference reels (mp4/mov) or screenshots | Structure, pacing, camera moves, hook for the reel PROMPTS | No - rebuild every shot with our model + outfit |
 | `colorPallete.md` | Brand colours (hex + names + role + where to use) | The ONLY colour source: text, graphics, grade accents, set dressing, colour words in prompts | YES - never invent colours outside it (garment colours come from the outfit photo) |
 | `Fonts/English/`, `Fonts/Hindi/` | .ttf / .otf files | Text overlays only (never in AI prompts) | Use these files first |
 | `../Logo/` | `Studio-Project_optimized_500.png` (gold peacock + wordmark + tagline); `miraya-logo-no-tagline.png` is generated from it | Stamped bottom centre on every reel + image per logo-spec.md | YES - never AI-generated, redrawn or recoloured |
@@ -54,8 +54,7 @@ Generations/
     CharacterSheet/<Shoot> - sheet-01.png ...    <- 3 panels on soft grey (front headless, back headless, close-up with head)
     ImageGenerations/<Shoot> - img-01.png ...    <- low-quality DRAFTS (1k)
                      <Shoot> - final-img-01.png  <- FINAL masters (Seedream max res) of the picked drafts
-    VideoGenerations/<Shoot> - reel-01.mp4 ...   <- low-quality DRAFTS (480p)
-                     <Shoot> - final-reel-01.mp4 <- FINAL masters (4k or 1080p, user's choice)
+    VideoGenerations/<Shoot> - reel-01.mp4 ...   <- videos the USER generated and pasted (add-video); clean masters, no logo
   Instagram Ready Shots/<Shoot>/                  <- only approved, exact-size, post-ready files
     caption.md                                   <- reel caption + image/carousel caption + keywords
     generationScore.md                           <- Claude self-score + user score (feedback loop)

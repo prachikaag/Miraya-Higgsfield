@@ -8,8 +8,12 @@ No ffmpeg / Pillow needed.
 Commands:
   scan                                   inventory References/ and flag gaps
   new-shoot <model> <outfit> <location>  create Sample Generation + Instagram Ready Shots folders
-  pull <shoot> <sheet|image|video|final-image|final-video> <url...>
-                                         download Higgsfield results into Sample Generation (drafts / finals)
+  pull <shoot> <sheet|image|final-image> <url...>
+                                         download Higgsfield image results into Sample Generation (drafts / finals)
+  add-video <shoot> <file...>            copy a video the user generated into Sample Generation/VideoGenerations
+                                         as reel-NN (videos are never generated or pulled by Claude)
+  pull-model <Name> <url...>             download new-model sheet candidates into References/Models/<Name>/_candidates
+  pick-model <Name> <file...>            move the picked candidate(s) into References/Models/<Name>/
   promote <shoot> [--raise N] [--no-logo] <file...>
                                          copy approved files to Instagram Ready Shots, scaled to 1080x1350 / 1080x1920
                                          (refuses files that are not already 4:5 / 9:16; never crops), stamp the logo
@@ -71,7 +75,7 @@ def media_files(folder):
         return []
     return sorted(f for f in folder.rglob("*")
                   if f.is_file() and f.suffix.lower() in IMG_EXT | VID_EXT | {".md", ".txt", ".ttf", ".otf", ".woff", ".woff2", ".svg", ".pdf"}
-                  and not f.name.startswith("."))
+                  and not f.name.startswith(".") and "_candidates" not in f.parts)
 
 
 def shoot_dirs(root, shoot):
@@ -302,15 +306,14 @@ def cmd_new_shoot(args):
 
 def cmd_pull(args):
     if len(args) < 3:
-        die('usage: pull "<Shoot>" <sheet|image|video|final-image|final-video> <url> [<url> ...]')
+        die('usage: pull "<Shoot>" <sheet|image|final-image> <url> [<url> ...]')
     shoot, kind, urls = args[0], args[1], args[2:]
     root = project_root()
     sample, _ = shoot_dirs(root, shoot)
-    sub = {"image": ("ImageGenerations", "img-"), "video": ("VideoGenerations", "reel-"),
-           "sheet": ("CharacterSheet", "sheet-"),
-           "final-image": ("ImageGenerations", "final-img-"), "final-video": ("VideoGenerations", "final-reel-")}.get(kind)
+    sub = {"image": ("ImageGenerations", "img-"), "sheet": ("CharacterSheet", "sheet-"),
+           "final-image": ("ImageGenerations", "final-img-")}.get(kind)
     if not sub:
-        die("kind must be sheet, image, video, final-image or final-video")
+        die("kind must be sheet, image or final-image (videos: the user generates them; use add-video)")
     dest = sample / sub[0]
     if not dest.is_dir():
         die(f"{dest} missing; run new-shoot first")
@@ -318,7 +321,7 @@ def cmd_pull(args):
         if not url.startswith("https://"):
             print(f"skip (not https): {url}")
             continue
-        ext = Path(urllib.parse.urlparse(url).path).suffix.lower() or (".mp4" if kind.endswith("video") else ".png")
+        ext = Path(urllib.parse.urlparse(url).path).suffix.lower() or ".png"
         n = next_index(dest, f" - {sub[1]}")
         out = dest / f"{shoot} - {sub[1]}{n:02d}{ext}"
         req = urllib.request.Request(url, headers={"User-Agent": "miraya-content-studio/1.0"})
@@ -326,6 +329,62 @@ def cmd_pull(args):
             shutil.copyfileobj(r, f)
         src_id = re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", url)
         print(f"saved {out.name}  ({out.stat().st_size // 1024} KB){'  id ' + src_id.group(0) if src_id else ''}")
+
+
+def cmd_add_video(args):
+    """Copy videos the user generated themselves into Sample Generation/<Shoot>/VideoGenerations as reel-NN."""
+    if len(args) < 2:
+        die('usage: add-video "<Shoot>" <video file> [<video file> ...]')
+    shoot, files = args[0], [Path(a).expanduser() for a in args[1:]]
+    sample, _ = shoot_dirs(project_root(), shoot)
+    dest = sample / "VideoGenerations"
+    if not dest.is_dir():
+        die(f"{dest} missing; run new-shoot first")
+    for f in files:
+        if not f.is_file():
+            die(f"not found: {f}")
+        if f.suffix.lower() not in VID_EXT:
+            die(f"not a video: {f.name}")
+        n = next_index(dest, " - reel-")
+        out = dest / f"{shoot} - reel-{n:02d}{f.suffix.lower()}"
+        shutil.copy2(f, out)
+        print(f"added {out.name}  ({out.stat().st_size // 1024} KB); next: promote it for the logo")
+
+
+def cmd_pull_model(args):
+    """Download new-model sheet candidates into References/Models/<Name>/_candidates/."""
+    if len(args) < 2:
+        die('usage: pull-model <Name> <url> [<url> ...]')
+    name, urls = args[0], args[1:]
+    dest = project_root() / "References" / "Models" / name / "_candidates"
+    dest.mkdir(parents=True, exist_ok=True)
+    for url in urls:
+        if not url.startswith("https://"):
+            print(f"skip (not https): {url}")
+            continue
+        ext = Path(urllib.parse.urlparse(url).path).suffix.lower() or ".png"
+        n = next_index(dest, " - model-sheet-")
+        out = dest / f"{name} - model-sheet-{n:02d}{ext}"
+        req = urllib.request.Request(url, headers={"User-Agent": "miraya-content-studio/1.0"})
+        with urllib.request.urlopen(req, timeout=300) as r, open(out, "wb") as f:
+            shutil.copyfileobj(r, f)
+        info = probe(out)
+        size = f"  {info[0]}x{info[1]} ({ratio_name(info[0], info[1])})" if info else ""
+        print(f"saved _candidates/{out.name}{size}")
+
+
+def cmd_pick_model(args):
+    """Move the picked candidate(s) from _candidates/ into References/Models/<Name>/."""
+    if len(args) < 2:
+        die('usage: pick-model <Name> <candidate file> [...]')
+    folder = project_root() / "References" / "Models" / args[0]
+    for f in args[1:]:
+        src = Path(f) if Path(f).is_file() else folder / "_candidates" / Path(f).name
+        if not src.is_file():
+            die(f"not found: {f}")
+        dst = folder / src.name
+        shutil.move(str(src), str(dst))
+        print(f"picked {dst.relative_to(project_root())}")
 
 
 def require_ratio(src, w, h, target):
@@ -512,7 +571,8 @@ def cmd_frames(args):
     print(media("frames", src, out, fps).strip())
 
 
-COMMANDS = {"scan": cmd_scan, "new-shoot": cmd_new_shoot, "pull": cmd_pull, "promote": cmd_promote,
+COMMANDS = {"scan": cmd_scan, "new-shoot": cmd_new_shoot, "pull": cmd_pull, "add-video": cmd_add_video, "promote": cmd_promote,
+            "pull-model": cmd_pull_model, "pick-model": cmd_pick_model,
             "relogo": cmd_relogo, "logo": cmd_logo,
             "check": cmd_check, "scores": cmd_scores, "frames": cmd_frames}
 

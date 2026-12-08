@@ -63,7 +63,8 @@ builds the media helper once (about 30 seconds); after that it is instant.
 
 ### Step 5 - Add your inputs to `References/`
 At minimum, for one shoot:
-1. **Model photos** in `References/Models/<Name>/` (face front, three-quarter, profile, full-length).
+1. **Model** in `References/Models/<Name>/`: a 16:9 model sheet (front and back without face, close-up with
+   face) in a plain white half-sleeve tee and blue denim, or your own photos of the model.
    No model photos? Claude can generate a new model with you (Step 1 of the run rules).
 2. **Outfit photos** in `References/Outfits/<outfit name>/` (front, back, embroidery close-ups, plus any
    jewellery / shoe / hairstyle photos). Required: outfits are never invented.
@@ -110,13 +111,22 @@ Claude lists what is in `References/` and asks:
 - **Location** - an existing one from `References/Locations/`, or generate a new one?
 - **Outfit** - which folder in `References/Outfits/` (always an existing photo).
 
-New models are made with Soul 2.0 and new locations with Soul Cinema. A newly generated model or location is
-shown to you first and saved into `References/` only after you approve it.
+New models are made with Soul 2.0 as a **16:9 model sheet with 3 panels**: (1) full-length front without the
+face, (2) full-length back without the face, (3) close-up front with the face. The model always wears a
+**plain white half-sleeve tee, blue denim jeans and white sneakers** (only in `References/Models/`; the outfit
+comes in at the character sheet). You describe her (ethnicity, height, weight, hair, eyes, complexion) and
+Claude writes it into `References/Models/<Name>/model.md`. New locations are made with Soul
+Cinema. A newly generated model or location is shown to you first and saved into `References/` only after
+you approve it.
+
+**No batching unless you ask:** every image and video generation runs as 1 output. Ask for a batch
+(e.g. "groups of 4") when you want variations to pick from.
 Claude also confirms the outfit category (e.g. Coord Set with Pants), then creates the shoot folders.
 
 ### Step 2 - Character sheet (confirm before anything else)
 Saved to `Generations/Sample Generation/<Model> in <Outfit> (<Location>)/CharacterSheet/`.
-One image on a **neutral soft grey background** with **3 panels**:
+The model wears the outfit from `References/Outfits/` (never the white tee + denim of her model photos).
+Runs as 1 output (ask for a batch if you want options). One image on a **neutral soft grey background** with **3 panels**:
 1. Full-length **front** view of the model in the outfit, **with shoes and jewellery, without the head**
 2. Full-length **back** view in the outfit, **with shoes and jewellery, without the head**
 3. **Close-up front** view **with the head**: face, hairstyle, earrings, necklace, bangles, bindi, makeup and outfit
@@ -196,7 +206,7 @@ Your scores become rules in `Generations/_learnings.md`, which Claude reads befo
 ### `References/` (inputs)
 | Folder / file | Definition |
 |---|---|
-| `Models/<Name>/` | photos of one model (face front, three-quarter, profile, full-length). The face is locked to these |
+| `Models/<Name>/` | one model: `model.md` (her description) + her 16:9 model sheet in a white tee + blue denim (or real photos). `_candidates/` = unpicked generations. The face and body are locked to these; the clothes never carry over |
 | `Outfits/<outfit name>/` | photos of one outfit: front, back, embroidery / handwork close-ups, optional `details.txt` (fabric, handwork) and styling photos (jewellery, shoes, hair). The outfit is never changed |
 | `Locations/<location>/` | photos of one set or location (layout, light, mood) |
 | `Pose reference for still shots/<Category>/` | example poses / framings for the 4:5 images of that category. Only pose and framing are used, never the face or outfit |
@@ -251,7 +261,7 @@ The folders named `Name in Outfit (Location)` and `Name in Outfir (Location2)` a
 
   | Job | Model | Ratio |
   |---|---|---|
-  | New characters | Soul 2.0 | 3:4 (reference photos only, never posted) |
+  | New characters | Soul 2.0 | 16:9 model sheet, 3 panels (never posted; white tee + blue denim) |
   | Locations from scratch | Soul Cinema | 9:16 + 16:9 (reference photos only, never posted) |
   | Character sheet | Seedream, always the latest (now 5.0 Pro) | 16:9, 3 panels |
   | Image shots | Seedream, always the latest | 4:5 straight from the model (1080x1350 size, being tested) |
@@ -272,6 +282,8 @@ The folders named `Name in Outfit (Location)` and `Name in Outfir (Location2)` a
 python3 .claude/skills/miraya-content-studio/scripts/miraya.py scan
 python3 .claude/skills/miraya-content-studio/scripts/miraya.py new-shoot "Ria" "brown co-ord set" "Garden outside Palace"
 python3 .claude/skills/miraya-content-studio/scripts/miraya.py pull "<Shoot>" sheet|image|video|final-image|final-video <url...>
+python3 .claude/skills/miraya-content-studio/scripts/miraya.py pull-model "<Name>" <url...>
+python3 .claude/skills/miraya-content-studio/scripts/miraya.py pick-model "<Name>" "<candidate file>"
 python3 .claude/skills/miraya-content-studio/scripts/miraya.py promote "<Shoot>" <final files in order>
 python3 .claude/skills/miraya-content-studio/scripts/miraya.py relogo "<Shoot>" "<file>" --raise 1
 python3 .claude/skills/miraya-content-studio/scripts/miraya.py check

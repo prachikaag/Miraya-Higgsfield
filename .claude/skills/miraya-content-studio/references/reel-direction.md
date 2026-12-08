@@ -49,7 +49,7 @@ SCENE CONTEXT
 
 ACTIVE REFERENCES
 @Image 1 = character sheet - <Model>'s face, hairstyle, build, the <outfit> exactly (pieces, colours, embroidery
-placement) AND the styling exactly (jewellery, shoes, hair accessories, bindi, makeup). Sheet background, pose
+placement) AND the styling exactly (jewellery incl. maang tikka + bangles, handbag, shoes, hair accessories, makeup; no bindi). Sheet background, pose
 and lighting are not inherited.
 @Image 2 = outfit close-up - authoritative for the <motif> on the <placement>.
 @Image 3 = location - layout, architecture, plants. Light is re-directed below.
@@ -94,8 +94,8 @@ COLOR GRADE (if stylised)
 
 WARDROBE
 <OUTFIT LOCK words, condensed>. Embroidery stays sharp and identical in every shot.
-STYLING: <STYLING LOCK words, condensed: earrings, necklace, bangles count per wrist, rings, shoes, hairstyle,
-bindi, makeup>. Jewellery keeps its shape, count, metal and position in every shot; it moves with real weight
+STYLING: <STYLING LOCK words, condensed: maang tikka, earrings, necklace, bangles count per wrist, rings,
+handbag, shoes, hairstyle, makeup>. No bindi. Jewellery keeps its shape, count, metal and position in every shot; it moves with real weight
 (earrings sway and settle, bangles slide and clink against each other) and stays on the same wrist / ear.
 
 STYLE
@@ -106,7 +106,7 @@ OUTPUT SETTINGS
 
 POSITIVE LOCKS / HOLD FOR THE FULL TIMELINE
 Same face as @Image 1 in every shot. Outfit identical in every shot: <3 critical details>.
-Same jewellery, shoes and hairstyle as @Image 1 in every shot: <earrings>, <bangles: count per wrist>, <necklace>.
+Same jewellery, shoes and hairstyle as @Image 1 in every shot: <maang tikka>, <earrings>, <bangles: count per wrist>, <necklace>, <handbag>.
 One woman in frame. Clean frame with no text, captions or watermark. Vertical 9:16 throughout.
 ```
 

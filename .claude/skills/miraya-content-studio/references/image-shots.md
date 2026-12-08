@@ -16,11 +16,12 @@ Borders: <where, width, colour>.
 Every piece, colour, motif and placement stays exactly as in the outfit reference.
 STYLING LOCK - <shoot>: (set at Gate 2 by the confirmed character sheet; identical in every image and reel)
 Jewellery: earrings <type, metal, stones, size, drop length>; necklace <type, length, pendant>; bangles / kada
-<count per wrist, metal, finish, which wrist>; rings <which fingers>; maang tikka / nose ring / anklets / haath
-phool <if any, exact>. Metal tone: <yellow gold / antique gold / silver / oxidised>.
+<count per wrist, metal, finish, which wrist>; rings <which fingers>; maang tikka <always: type, size, where it sits on the parting>;
+nose ring / anklets / haath phool <if any, exact>. Metal tone: <yellow gold / antique gold / silver / oxidised>.
+Handbag: <always: potli / clutch / bag>, <colour, fabric, embellishment>, <how she carries it: wrist, hand, shoulder>.
 Shoes: <type: juttis / kolhapuris / block heels>, <colour>, <embellishment>.
 Hair: <style: low bun / side braid / open waves>, <parting>, <hair accessory: gajra, pins, none>.
-Face + hands: <bindi shape + colour>, <makeup: lip colour, kajal, blush>, <nails / mehendi / alta>.
+Face + hands: "no bindi" (bare forehead under the maang tikka; a bindi only if the user asked for one), <makeup: lip colour, kajal, blush>, <nails / mehendi / alta>.
 Count, shape, metal, colour and position of every piece stay exactly as on the character sheet.
 LOCATION ANCHOR - <location>: foreground / midground / background, light source + direction + Kelvin.
 ```
@@ -30,7 +31,8 @@ is the first thing to drift between generations.
 
 **Where the styling comes from (Gate 1):** styling photos in the outfit folder (the outfit worn with jewellery /
 shoes) or any jewellery / shoe photos the user drops in `References/Outfits/<outfit>/` are used exactly. If
-there are none, propose a styling set in words that suits the outfit and occasion (metal tone matched to the
+there are none, propose a styling set in words that suits the outfit and occasion: always maang tikka, bangles
+and a handbag (potli / clutch / bag), plus earrings, shoes, hairstyle and makeup, never a bindi unless asked (metal tone matched to the
 zari / embroidery, colours from `References/colorPallete.md`) and get the user's yes before the sheet. After
 Gate 2 the character sheet is the authority for styling; the STYLING LOCK words are rewritten to match it.
 
@@ -38,8 +40,9 @@ Gate 2 the character sheet is the authority for styling; the STYLING LOCK words 
 One image, **3 panels side by side on a neutral soft grey background**. It is the identity + outfit anchor
 for every later image and reel, so the outfit must be 100% the provided outfit image.
 
-**Job sheet-01** - Seedream (reference images, per the registry; now `seedream_v5_pro`), aspect **16:9**, 2k.
-Attach (in order): @Image 1-2 = model photos (face front + full-length), @Image 3+ = outfit photos (front,
+**Job sheet-01** - Seedream (reference images, per the registry; now `seedream_v5_pro`), aspect **16:9**, 2k, 1 output (batch only if the user asks).
+Attach (in order): @Image 1 = the model sheet from `References/Models/<Name>/` (@Image 2 = a crop of its
+close-up panel if the face drifts), @Image 3+ = outfit photos (front,
 back, side, embroidery / handwork close-ups), then jewellery / shoe / styling photos if provided. Max 10 refs
 in total: if there are more, keep the outfit front, back, the sharpest embroidery close-up and one styling photo.
 ```
@@ -56,11 +59,12 @@ PANEL 2 (centre) - full-length BACK view of the same woman in the same outfit an
 shoes fully visible, the ends of the hairstyle visible where they fall below the neck, bangles visible on both
 wrists. Framed from the neck down to the shoes: the head is outside the top edge of the panel.
 PANEL 3 (right) - close-up FRONT view WITH the head: face, hairstyle and hair accessories, earrings,
-maang tikka / nose ring if any, bindi, makeup, necklace, neckline and the upper outfit, one hand raised
+maang tikka, nose ring if in the STYLING LOCK, no bindi unless the user asked for one, makeup, necklace, neckline and the upper outfit, one hand raised
 lightly to the collarbone so bangles, rings and nails / mehendi read; framed from just above the head to the
 waist, looking into the lens with a calm, relaxed expression.
 
-@Image 1 / @Image 2 = <Model> - face, hair, skin tone and build; 100% matches the reference.
+@Image 1 / @Image 2 = <Model> - face, hair, skin tone and build ONLY; 100% matches the reference. Ignore the
+white tee and denim she wears in these photos: she wears only the outfit below.
 @Image 3 ... @Image N = <outfit> - the outfit is exactly this garment: every piece, cut, colour, fabric
 texture and sheen, how the fabric falls and flows, and every embroidery / handwork motif in its exact
 placement, density and thread colour, front AND back; 100% matches the reference.
@@ -80,15 +84,16 @@ Background: the neutral soft grey comes from the "Production neutrals" row of `R
 - [ ] embroidery / handwork: same motifs, same placement, same density, front and back
 - [ ] fabric texture, sheen, weight and the way it falls match
 - [ ] dupatta drape identical across panels; hands correct (5 fingers); no warping
-- [ ] jewellery: earrings, necklace, bangles (count per wrist), rings, tikka / nose ring / anklets as in the STYLING LOCK, same in every panel
-- [ ] shoes, hairstyle + hair accessories, bindi, makeup, nails / mehendi as in the STYLING LOCK
+- [ ] jewellery: earrings, necklace, maang tikka, bangles (count per wrist), rings, nose ring / anklets as in the STYLING LOCK, same in every panel
+- [ ] handbag (type, colour, embellishment, which hand) as in the STYLING LOCK, in panels 1 and 2
+- [ ] shoes, hairstyle + hair accessories, makeup, nails / mehendi as in the STYLING LOCK; no bindi unless the user asked
 After confirmation, update the STYLING LOCK words to describe exactly what the sheet shows.
 Fix one detail per attempt (Seedream edit per the registry: `is_inpaint: true`, the sheet first, then the
 outfit close-up, describe only the change; or attach the corrected crop and re-run). Never move on until the user confirms the sheet.
 
-**Reel start frame (built at Gate 4, from the confirmed sheet):** 9:16 full-length hero of the model in the
-location, refs = sheet + outfit photos + location; used as `start_image` for the reel when a clean first
-frame is needed.
+**Reel start frame (optional image, only if the user wants one):** a 9:16 full-length hero still of the model
+in the location (an image job, refs = sheet + outfit photos + location), listed in the reel prompt's attach
+order so the user can use it as the start image when they generate the reel. Claude never generates the reel.
 
 ## Still prompt structure (4:5)
 Order: subject + pose -> setting (fg / mg / bg) -> camera (shot size, FOV deg, height, angle) -> light

@@ -9,9 +9,12 @@ Maintained by the `miraya-higgsfield-models` skill. Last verified against the li
 |---|---|---|
 | Videos / reels | **9:16** | always |
 | Posted images (image shots, carousel) | **4:5** | must come out of the model at 4:5. **Never cropped, trimmed or outpainted.** |
-| Character sheet | **16:9** | the only 16:9 file; 3 panels (front headless + shoes, back headless + shoes, close-up front with head) |
-| New-character reference photos | 3:4 (Soul 2.0's closest) | inputs for `References/Models/` only, never posted, never trimmed |
+| Character sheet | **16:9** | in the outfit; 3 panels (front headless + shoes, back headless + shoes, close-up front with head) |
+| New-character model sheet | **16:9** (Soul 2.0) | `References/Models/` only, never posted, never trimmed. 3 panels: full-length front without face, full-length back without face, close-up front with face. Wardrobe: plain white half-sleeve tee + blue denim jeans + plain white sneakers |
 | New-location reference photos | 9:16 + 16:9 (Soul Cinema) | inputs for `References/Locations/` only, never posted, never trimmed |
+
+**Batch size (user-set): 1.** Every image job runs as a single output (count 1). Run variations
+(count 2-4) only when the user explicitly asks for a batch in that request.
 
 ## Assignments (user-chosen)
 | Job | Model | model_id | Status |
@@ -21,7 +24,7 @@ Maintained by the `miraya-higgsfield-models` skill. Last verified against the li
 | Reference images: character sheet (16:9) | **Seedream, latest version** | `seedream_v5_pro` (5.0 Pro is the latest on Higgsfield) | ACTIVE |
 | Reference images: posted image shots (4:5) | **Seedream, latest version** | `seedream_v5_pro` with `width: 1080`, `height: 1350` | **PENDING 4:5 TEST** (see below) |
 | Edits (fix one detail, keep the rest) | **Seedream, latest version** | `seedream_v5_pro` with `is_inpaint: true` | ACTIVE |
-| Videos / reels | Seedance 2.5 | `seedance_2_5` | ACTIVE |
+| Videos / reels (PROMPT ONLY: the user generates; Claude never runs video jobs) | Seedance 2.5 | `seedance_2_5` | ACTIVE |
 
 **"Seedream, latest version" rule (user instruction):** always use the newest Seedream on Higgsfield.
 On every audit, if a newer Seedream appears (e.g. 5.5), verify it with `models_get` (refs, ratios,
@@ -47,18 +50,21 @@ The user chose to test it before deciding.
 ## Per-model details (verified 2026-11-22)
 
 ### soul_2 - Higgsfield Soul 2.0 (new characters)
-- Aspect ratios: 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3 (no 4:5). Use **3:4**.
+- Aspect ratios: 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3 (no 4:5). Use **16:9** (model sheet).
 - Params: `quality` 1.5k | 2k (default 2k); `style_id` (not combinable with image refs); `soul_id`.
 - Media: max **1** image ref.
-- Miraya use: new model reference set (front portrait, three-quarter, profile, full-length) on Sheet Grey from
-  `References/colorPallete.md`, plain fitted neutral clothing, 2k, 3:4. Saved to `References/Models/<name>/`.
+- Miraya use: new model sheet, one 16:9 image with 3 panels (full-length front without face, full-length back
+  without face, close-up front with face) on Sheet Grey from `References/colorPallete.md`, wearing a **plain
+  white half-sleeve crew-neck tee, blue denim jeans and plain white sneakers** (no prints, logos or jewellery),
+  2k, no image ref and no `style_id` for a brand-new face, 1 output. Prompt template:
+  `miraya-content-studio/templates/model.md`. Picked sheet saved to `References/Models/<name>/`.
 
 ### soul_cinematic - Soul Cinema (locations from scratch)
 - Aspect ratios: 1:1, 4:3, 3:4, 16:9, 9:16, 3:2, 2:3, 21:9 (no 4:5). Use **9:16** and **16:9**.
 - Params: `quality` 1.5k | 2k (default 2k); `soul_id`.
 - Media: max **1** image ref (mood / style reference only).
 - Miraya use: 3-4 views (wide, mid, the spot the model stands on, a detail), empty of people, each in 9:16
-  (reel backgrounds) and 16:9 (wide context). 2k. Saved to `References/Locations/<name>/`.
+  (reel backgrounds) and 16:9 (wide context). 2k, 1 output each. Picked ones saved to `References/Locations/<name>/`.
 
 ### seedream_v5_pro - Seedream 5.0 Pro (latest Seedream: reference images + edits)
 - Aspect ratios: 1:1, 4:3, 3:4, 16:9, 9:16, 3:2, 2:3, 21:9 (no 4:5 listed; see test).
@@ -75,7 +81,7 @@ The user chose to test it before deciding.
 - Aspect ratios: auto, 21:9, 16:9, 4:3, 1:1, 3:4, **9:16** -> always 9:16.
 - Modes: `t2v`, `omni_reference` (image / video / audio refs, start_image, end_image), `video_edit`, `video_extension`.
 - Duration 4-30s. `resolution` 480p | 720p | 1080p | 4k. `bitrate_mode` standard | high. `generate_audio` (default true -> set false unless sound is wanted).
-- Drafts: `draft: true` (480p). Finals: `draft_job_id` = picked draft id (within 7 days), resolution **4k or 1080p - always ask the user**, `bitrate_mode: high`.
+- **Prompt only:** Claude writes Seedance prompts for the user to run in Higgsfield; it never generates, drafts, finalizes or pulls videos via the MCP. Resolution / bitrate are the user's choice in the app.
 - Media: up to 30 image refs (incl. start / end image), 10 video refs, 10 audio refs.
 - Prompts: always via the Seedance Prompt Writer + Acting Director references in miraya-content-studio.
 
@@ -91,3 +97,7 @@ The user chose to test it before deciding.
 |---|---|---|
 | 2026-11-22 | Registry created: Soul 2.0 new characters, Soul Cinema locations, Seedream reference images + edits, Seedance 2.5 videos. | user + Claude |
 | 2026-11-22 | User: no 3:4 trimming / outpainting of posted images. Seedream = always the latest version (now 5.0 Pro). Character sheets the only 16:9. New-character refs Soul 2.0 at 3:4 and new locations Soul Cinema at 9:16 + 16:9 (reference-only, never trimmed). 4:5 shots: test Seedream width/height 1080x1350 first. Removed the crop / outpaint route. | user + Claude |
+| 2026-11-22 | User: new-character photos wear a plain white half-sleeve tee + blue denim (References/Models only); character sheets and all Sample Generation use the References/Outfits outfit. Batch size 4 for every job into Sample Generation, References/Models, References/Locations. | user + Claude |
+| 2026-11-22 | User: **videos are prompt-only**. Claude writes Seedance 2.5 prompts; the user generates the reel and pastes it; Claude only stamps the logo. Removed video drafts / finals / pulls via MCP. | user + Claude |
+| 2026-11-22 | User: **no batching unless asked**: every image and video job runs as 1 output; variations only on explicit request. Replaces batch size 4. | user + Claude |
+| 2026-11-22 | User: new-character references are a Soul 2.0 **16:9 model sheet** with 3 panels (front without face, back without face, close-up front with face), white tee + denim. Replaces the 3:4 four-view set. | user + Claude |

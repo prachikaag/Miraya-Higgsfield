@@ -16,13 +16,15 @@ description: >
 
 ## Fixed rules (only the user can change these)
 - Videos / reels: **9:16**. Posted images: **4:5, straight out of the model**. Never crop, trim or outpaint a
-  posted image to reach 4:5. Character sheets: **16:9** (the only 16:9 asset). Reference-only inputs (new
+  posted image to reach 4:5. Character sheets and new-model sheets: **16:9**. Reference-only inputs (new
   characters, new locations) use the model's own ratios listed in the registry and are never trimmed.
 - If an assigned model cannot produce a required ratio natively, do not invent a workaround: record it in the
   registry and ask the user (as with the pending Seedream 4:5 test).
 - Model assignments are the user's decision. Claude may **propose** changes; it swaps only after a clear yes.
   Exception (user instruction): the **Seedream** rows always follow the latest Seedream on Higgsfield; switch
   automatically after verifying it, then tell the user.
+- Batch size 1: every image job runs as a single output; variations only when the user explicitly
+  asks for a batch. New-character model sheet: Soul 2.0, 16:9, 3 panels, white half-sleeve tee + blue denim.
 - Never write a model id into the registry that `models_get` has not confirmed.
 
 ## Tools
@@ -35,11 +37,11 @@ Higgsfield MCP: `models_list` (type image / video / audio / 3d, paginate with `a
 2. If the exact model is not in the catalog: say so, show the closest available ids (name, version, ref
    limit, ratios) and either keep the current model or set a **stand-in** that the user agrees to, marked
    STAND-IN in the table and added to the Watch list.
-3. Check against the fixed rules: 9:16 for video jobs; native 4:5 for posted image jobs (if missing, tell the
+3. Check against the fixed rules: 9:16 for video prompts; native 4:5 for posted image jobs (if missing, tell the
    user, never plan a crop / outpaint); 16:9 for the character sheet;
    max reference images vs what the job needs (e.g. character sheet needs model + outfit photos); resolution
-   options for the draft and final tiers; edit / inpaint support for edit jobs; `start_image` / `draft`
-   support for reels.
+   options for the draft and final tiers; edit / inpaint support for edit jobs; for video models, only what the
+   reel PROMPTS need (9:16, ref limits, modes): videos are prompt-only, the user generates them.
 4. Update `registry.md`: Assignments row, the per-model details block (from `models_get`, not memory),
    Watch list if needed, a Changelog line (date, what, why).
 5. Tell the user what changed in 3-5 lines, including any limitation it introduces (e.g. "only 1 ref image").

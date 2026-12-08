@@ -7,3 +7,6 @@ Thumbs.db
 
 # personal Claude Code settings
 .claude/settings.local.json
+
+# python bytecode
+__pycache__/

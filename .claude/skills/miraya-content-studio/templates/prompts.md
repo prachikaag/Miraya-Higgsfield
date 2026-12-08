@@ -11,9 +11,10 @@
 | 1 Model / Location / Outfit confirmed (existing or new) | [ ] | | |
 | 2 Character sheet confirmed | [ ] | | |
 | 3 Pose + video references studied, shot list confirmed | [ ] | | |
-| 4 Drafts reviewed, user picked: | [ ] | | |
-| 5 Final reel quality chosen: 4k / 1080p | [ ] | | |
-| 5 Finals promoted (logo + caption) | [ ] | | |
+| 4 Image drafts reviewed, user picked: | [ ] | | |
+| 4 Reel prompts given to the user | [ ] | | |
+| 5 Image finals promoted (logo + caption) | [ ] | | |
+| 5 User's reels added + logo stamped | [ ] | | |
 | 6 User scored, learnings updated | [ ] | | |
 
 ## Reference inventory (attach order)
@@ -23,14 +24,14 @@
 ## Lock Notes
 IDENTITY LOCK - 
 OUTFIT LOCK - 
-STYLING LOCK - (jewellery, shoes, hairstyle, bindi, makeup, nails; final words match the confirmed sheet)
+STYLING LOCK - (jewellery incl. maang tikka + bangles, handbag, shoes, hairstyle, makeup, nails, "no bindi"; final words match the confirmed sheet)
 LOCATION ANCHOR - 
 
 ## Character sheet check
-- [ ] 3 panels: front headless with shoes + jewellery / back headless with shoes + jewellery / close-up front with head
+- [ ] 3 panels: front headless with shoes + jewellery + handbag / back headless with shoes + jewellery + handbag / close-up front with head
 - [ ] neutral soft grey background
 - [ ] face / pieces / colours / embroidery placement / fabric texture + drape match
-- [ ] jewellery (pieces, bangle count per wrist, metal), shoes, hairstyle + accessories, bindi, makeup, nails match the STYLING LOCK
+- [ ] jewellery (maang tikka, pieces, bangle count per wrist, metal), handbag, shoes, hairstyle + accessories, makeup, nails match the STYLING LOCK; no bindi
 
 ## Reference Study (Gate 3)
 | Reference | Physics | Movement | Location | Lighting | Camera angle | Camera movement | Face / gaze | Pacing |
@@ -42,10 +43,13 @@ LOCATION ANCHOR -
 | # | Asset | Ratio | Based on reference | Purpose |
 |---|---|---|---|---|
 
-## Jobs - DRAFT tier (Gate 4)
+## Reel prompts (Gate 4, the user generates these; Claude never runs video jobs)
+<!-- one block per reel, see higgsfield-playbook.md "Reel prompt block" -->
+
+## Image jobs - DRAFT tier (Gate 4)
 <!-- one block per job, see higgsfield-playbook.md "Job block format" -->
 
-## Jobs - FINAL tier (Gate 5)
+## Image jobs - FINAL tier (Gate 5)
 
 ## Review
 | File | Higgsfield id / model | Tier | Verdict | Notes |
