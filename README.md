@@ -291,3 +291,20 @@ python3 .claude/skills/miraya-content-studio/scripts/miraya.py scores
 python3 .claude/skills/miraya-content-studio/scripts/miraya.py frames "<video>" [out_dir] [fps]
 ```
 Needs only macOS with Python 3 and the Xcode Command Line Tools (`swiftc`). No ffmpeg required.
+
+---
+
+## Web app (Streamlit)
+
+`streamlit_app.py` is a browser version of this studio with a 90s-style landing page that shows the whole flow.
+Every visitor signs in with **their own** keys, so all prompts and renders are paid from their accounts:
+- **Claude**: an Anthropic API key from console.anthropic.com (API credits; a Claude.ai chat plan can't be used by other apps).
+- **Higgsfield**: an API Key ID + Secret from console.higgsfield.ai (charged to their Higgsfield API balance).
+
+Keys stay in the browser session only; they are never saved or logged. Steps: pick the look -> character sheet ->
+4:5 image drafts -> finals with the logo (1080x1350) -> Seedance reel prompts -> captions + score. Results are
+downloaded from the app (the server keeps nothing).
+
+**Run locally:** `pip install -r requirements.txt` then `streamlit run streamlit_app.py`.
+**Deploy:** share.streamlit.io -> New app -> this repo, branch `main`, main file `streamlit_app.py`. No secrets needed.
+Higgsfield endpoint ids and parameters are editable in the app's **Control panel** if Higgsfield renames a model.
